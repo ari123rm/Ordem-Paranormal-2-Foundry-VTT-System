@@ -1,7 +1,79 @@
 {
   "TYPES": {
+    "Actor": {
+      "character": "Personagem",
+      "ameaca": "Ameaça"
+    },
+    "Item": {
+      "habilidade": "Habilidade",
+      "perfil": "Perfil",
+      "vocacao": "Vocação",
+      "ocupacao": "Ocupação (Legado)",
+      "arma": "Arma",
+      "protecao": "Proteção / Vestuário",
+      "equipamento": "Equipamento"
+    },
     "JournalEntryPage": {
       "poi": "Ponto de Interesse"
+    }
+  },
+  "OP2": {
+    "Attributes": {
+      "fisico": "Físico",
+      "mente": "Mente",
+      "emocao": "Emoção"
+    },
+    "CombatPhases": {
+      "geral": "Fase Geral",
+      "distancia": "Ataques à Distância",
+      "corpo-a-corpo": "Ataques Corpo a Corpo"
+    },
+    "Elements": {
+      "mundano": "Mundano",
+      "sangue": "Sangue",
+      "morte": "Morte",
+      "conhecimento": "Conhecimento",
+      "energia": "Energia",
+      "medo": "Medo"
+    },
+    "DamageTypes": {
+      "absorcao": "Absorção",
+      "corte": "Corte",
+      "eletricidade": "Eletricidade",
+      "emocional": "Emocional",
+      "fogo": "Fogo",
+      "frio": "Frio",
+      "hemorragia": "Hemorragia",
+      "impacto": "Impacto",
+      "perfuracao": "Perfuração",
+      "quimico": "Químico",
+      "radiacao": "Radiação"
+    },
+    "Settings": {
+      "chatImageMode": {
+        "name": "Imagem no Chat",
+        "hint": "Escolha qual imagem do personagem aparecerá nas rolagens e habilidades."
+      },
+      "themeMode": {
+        "name": "Tema do Sistema",
+        "hint": "Escolha o esquema de cores para as Fichas, Modais e Chat."
+      },
+      "autoApplyDamage": {
+        "name": "Aplicação Automática de Dano",
+        "hint": "Define se o dano acertado em alvos selecionados é aplicado automaticamente ou apenas via botões no chat."
+      },
+      "enableAnimations": {
+        "name": "Animações de Combate (VFX)",
+        "hint": "Ativa integração automática com Automated Animations, Sequencer e JB2A quando instalados."
+      },
+      "enableScrollingText": {
+        "name": "Números Flutuantes no Token",
+        "hint": "Exibe texto flutuante (-PV, -PD, +PV, CRÍTICO) sobre tokens ao sofrer dano ou cura."
+      },
+      "autoCombatPhases": {
+        "name": "Fases de Combate Automáticas",
+        "hint": "Exibe barra de 3 fases (Geral / Distância / Corpo a Corpo) e automações de fim/início de rodada no Combat Tracker."
+      }
     }
   }
 }

@@ -1,0 +1,40 @@
+{
+  "name": "Arco",
+  "type": "arma",
+  "_id": "op2armaArco00001",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "description": "<p>Arma histórica silenciosa de longo alcance. Usa flechas.</p>",
+    "treinamento": "historicas",
+    "proposito": "distancia",
+    "empunhadura": "duas-maos",
+    "alcance": "longo",
+    "preco": 2,
+    "espacos": 2,
+    "quantidade": 1,
+    "danoMod": 2,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": [
+      "disparo",
+      "recarga-livre"
+    ],
+    "municao": {
+      "value": 12,
+      "max": 12,
+      "tipo": "flechas"
+    },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000019,
+  "_key": "!items!op2armaArco00001"
+}

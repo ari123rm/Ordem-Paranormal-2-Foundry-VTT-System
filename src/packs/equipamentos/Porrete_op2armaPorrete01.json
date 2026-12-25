@@ -1,0 +1,31 @@
+{
+  "name": "Porrete",
+  "type": "arma",
+  "_id": "op2armaPorrete01",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "description": "<p>Arma de contusão simples e funcional.</p>",
+    "treinamento": "simples",
+    "proposito": "corpo-a-corpo",
+    "empunhadura": "uma-mao",
+    "alcance": "curto",
+    "preco": 1,
+    "espacos": 1,
+    "quantidade": 1,
+    "danoMod": 1,
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["funcional"],
+    "municao": { "value": 0, "max": 0, "tipo": "" },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 300000,
+  "_key": "!items!op2armaPorrete01"
+}

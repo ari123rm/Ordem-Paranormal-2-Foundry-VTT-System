@@ -1,0 +1,37 @@
+{
+  "name": "Fio Espiralado",
+  "type": "equipamento",
+  "_id": "op2eqFioEspir001",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "description": "<p>Arame resistente enrolado em espiral para contenção rápida de alvos. Pode ser aplicado em cena ou combate para deixar o alvo <strong>agarrado</strong>.</p>",
+    "categoria": "ferramenta",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "agarrado",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000013,
+  "_key": "!items!op2eqFioEspir001"
+}

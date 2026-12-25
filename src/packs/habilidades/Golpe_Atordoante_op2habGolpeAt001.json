@@ -1,0 +1,50 @@
+{
+  "name": "Golpe Atordoante",
+  "type": "habilidade",
+  "_id": "op2habGolpeAt001",
+  "img": "icons/svg/stoned.svg",
+  "system": {
+    "description": "<p>Desfere um golpe certeiro visando incapacitar o alvo. Se falhar em Vigor, o alvo fica <strong>Atordoado</strong>.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "Curto",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "atributoChave": "fisico",
+    "testeResistencia": {
+      "ativo": true,
+      "pericia": "vigor",
+      "efeito": "evita"
+    },
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "atordoado",
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [
+      {
+        "amount": 2,
+        "type": "PD"
+      }
+    ],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900004,
+  "_key": "!items!op2habGolpeAt001"
+}

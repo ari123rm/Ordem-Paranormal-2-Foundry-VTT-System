@@ -1,0 +1,24 @@
+{
+  "name": "Proteção Tática",
+  "type": "protecao",
+  "_id": "op2protTatica001",
+  "img": "icons/equipment/chest/breastplate-banded-blue.webp",
+  "system": {
+    "description": "<p>Fornece 2 Pontos de Armadura. Exige treinamento tático para evitar -2 passos em Físico.</p>",
+    "treinamento": "taticas",
+    "preco": 2,
+    "espacos": 2,
+    "quantidade": 1,
+    "paBonus": 2,
+    "rdBonus": 0,
+    "rdTipos": [],
+    "vestido": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 1100000,
+  "_key": "!items!op2protTatica001"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Bastão de Choque (Taser)",
+  "type": "arma",
+  "_id": "op2armaTaser0001",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "description": "<p>Arma não-letal de descarga elétrica. Ao acertar, exibe no chat o efeito <strong>Atordoado</strong> para aplicar em 1 clique no alvo.</p>",
+    "treinamento": "simples",
+    "proposito": "corpo-a-corpo",
+    "empunhadura": "uma-mao",
+    "alcance": "curto",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "danoMod": 2,
+    "danoTipo": "eletricidade",
+    "danoElemento": "mundano",
+    "naoLetal": true,
+    "tracos": [
+      "pequena"
+    ],
+    "municao": {
+      "value": 0,
+      "max": 0,
+      "tipo": ""
+    },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [
+    {
+      "_id": "op2efTaserAtord1",
+      "name": "Atordoado (Choque)",
+      "img": "icons/svg/stoned.svg",
+      "statuses": [
+        "atordoado"
+      ],
+      "description": "<p>Não pode fazer ações até se recuperar da descarga elétrica.</p>",
+      "disabled": false,
+      "duration": {
+        "rounds": 1
+      },
+      "changes": [],
+      "origin": null,
+      "transfer": false,
+      "flags": {},
+      "_key": "!items.effects!op2armaTaser0001.op2efTaserAtord1"
+    }
+  ],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000022,
+  "_key": "!items!op2armaTaser0001"
+}

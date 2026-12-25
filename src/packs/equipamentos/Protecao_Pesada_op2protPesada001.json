@@ -1,0 +1,26 @@
+{
+  "name": "Proteção Pesada",
+  "type": "protecao",
+  "_id": "op2protPesada001",
+  "img": "icons/svg/castle.svg",
+  "system": {
+    "description": "<p>Blindagem completa para operações extremas. Concede +4 PA e RD 4 geral.</p>",
+    "treinamento": "pesadas",
+    "preco": 4,
+    "espacos": 2,
+    "quantidade": 1,
+    "paBonus": 4,
+    "rdBonus": 4,
+    "rdTipos": [],
+    "vestido": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000023,
+  "_key": "!items!op2protPesada001"
+}

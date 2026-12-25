@@ -1,0 +1,28 @@
+{
+  "name": "Proteção de Choque",
+  "type": "protecao",
+  "_id": "op2protChoque001",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Equipamento acolchoado com placas de absorção. Concede +2 PA e RD 5 contra dano de impacto.</p>",
+    "treinamento": "taticas",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "paBonus": 2,
+    "rdBonus": 5,
+    "rdTipos": [
+      "impacto"
+    ],
+    "vestido": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000017,
+  "_key": "!items!op2protChoque001"
+}

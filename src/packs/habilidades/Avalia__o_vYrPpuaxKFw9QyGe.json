@@ -15,7 +15,8 @@
     "uses": {
       "value": 0,
       "max": 0
-    }
+    },
+    "tipo": "ativa"
   },
   "effects": [],
   "flags": {},

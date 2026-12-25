@@ -1,0 +1,56 @@
+{
+  "name": "Ação de Algoz (Perseguição)",
+  "type": "habilidade",
+  "_id": "op2habAlgoz00001",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "description": "<p>Durante uma cena de perseguição, role <strong>1d10</strong> na tabela genérica de <strong>Ações do Algoz</strong> para determinar o comportamento da ameaça caçando os agentes.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "longo",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "alvoTipo": "pessoal",
+    "alvoTexto": "",
+    "duracaoTipo": "instantaneo",
+    "duracaoValor": 1,
+    "sustentadoCustoValor": 1,
+    "sustentadoCustoTipo": "PD",
+    "atributoChave": "mente",
+    "testeResistencia": {
+      "ativo": false,
+      "pericia": "disciplina",
+      "efeito": "metade",
+      "dtFixa": 0,
+      "nexImune": 0
+    },
+    "tabelaRolagem": "algoz",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "",
+    "aplicaCondicoes": [],
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "atividades": []
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900011,
+  "_key": "!items!op2habAlgoz00001"
+}

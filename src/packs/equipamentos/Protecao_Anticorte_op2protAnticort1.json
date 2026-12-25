@@ -1,0 +1,28 @@
+{
+  "name": "Proteção Anticorte",
+  "type": "protecao",
+  "_id": "op2protAnticort1",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": "<p>Vestimenta reforçada contra lâminas e rasgos. Concede +2 PA e RD 5 contra dano de corte.</p>",
+    "treinamento": "taticas",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "paBonus": 2,
+    "rdBonus": 5,
+    "rdTipos": [
+      "corte"
+    ],
+    "vestido": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000016,
+  "_key": "!items!op2protAnticort1"
+}

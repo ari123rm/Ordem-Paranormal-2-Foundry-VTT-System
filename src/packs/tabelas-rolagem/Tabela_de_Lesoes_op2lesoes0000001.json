@@ -1,0 +1,28 @@
+{
+  "name": "Tabela de Lesões",
+  "_id": "op2lesoes0000001",
+  "img": "icons/svg/blood.svg",
+  "description": "<p>Tabela de Lesões do Playtest Gamma v1.0 (1d20 + bônus de patamar).</p>",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 0,
+  "results": [
+    { "type": "text", "weight": 1, "range": [1, 4], "_id": "lesaoRes00000001", "name": "Morte Súbita", "img": "icons/svg/skull.svg", "description": "<p>Você morre! Hora de criar um personagem novo.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000001" },
+    { "type": "text", "weight": 1, "range": [5, 10], "_id": "lesaoRes00000002", "name": "Morte Lenta", "img": "icons/svg/skull.svg", "description": "<p>Recupera 1 PV e acorda por adrenalina para agir na próxima rodada; ao fim dela, morre.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000002" },
+    { "type": "text", "weight": 1, "range": [11, 11], "_id": "lesaoRes00000003", "name": "Laceração Profunda", "img": "icons/svg/blood.svg", "description": "<p>Reduz seus PV máximos em 2. Acumulável.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000003" },
+    { "type": "text", "weight": 1, "range": [12, 12], "_id": "lesaoRes00000004", "name": "Olho Comprometido", "img": "icons/svg/blind.svg", "description": "<p>Sofre -1 em Percepção e Pontaria.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000004" },
+    { "type": "text", "weight": 1, "range": [13, 13], "_id": "lesaoRes00000005", "name": "Mão Comprometida", "img": "icons/svg/hazard.svg", "description": "<p>Perde o uso de uma mão ou braço. Só empunha 1 item; -1 passo em tarefas de duas mãos.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000005" },
+    { "type": "text", "weight": 1, "range": [14, 14], "_id": "lesaoRes00000006", "name": "Perna Comprometida", "img": "icons/svg/falling.svg", "description": "<p>Sofre -2 passos em movimentar-se e perseguição a pé.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000006" },
+    { "type": "text", "weight": 1, "range": [15, 15], "_id": "lesaoRes00000007", "name": "Tendão Comprometido", "img": "icons/svg/down.svg", "description": "<p>Sofre -2 em Acrobacia.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000007" },
+    { "type": "text", "weight": 1, "range": [16, 16], "_id": "lesaoRes00000008", "name": "Músculo Comprometido", "img": "icons/svg/down.svg", "description": "<p>Sofre -2 em Atletismo.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000008" },
+    { "type": "text", "weight": 1, "range": [17, 17], "_id": "lesaoRes00000009", "name": "Órgão Interno Comprometido", "img": "icons/svg/down.svg", "description": "<p>Sofre -2 em Vigor.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000009" },
+    { "type": "text", "weight": 1, "range": [18, 18], "_id": "lesaoRes00000010", "name": "Órgão Sensorial Comprometido", "img": "icons/svg/down.svg", "description": "<p>Sofre -2 em Percepção.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000010" },
+    { "type": "text", "weight": 1, "range": [19, 19], "_id": "lesaoRes00000011", "name": "Cicatriz Assustadora", "img": "icons/svg/terror.svg", "description": "<p>Sofre -2 em Carisma (Persuasão), mas recebe +1 em Intimidar.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000011" },
+    { "type": "text", "weight": 1, "range": [20, 20], "_id": "lesaoRes00000012", "name": "Surto de Adrenalina", "img": "icons/svg/regen.svg", "description": "<p>Sem sequelas! Recupera 1 PV.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2lesoes0000001.lesaoRes00000012" }
+  ],
+  "_key": "!tables!op2lesoes0000001"
+}

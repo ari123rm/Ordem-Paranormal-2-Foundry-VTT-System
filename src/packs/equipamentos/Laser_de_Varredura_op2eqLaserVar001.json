@@ -1,0 +1,37 @@
+{
+  "name": "Laser de Varredura",
+  "type": "equipamento",
+  "_id": "op2eqLaserVar001",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>Emissor de feixes finos que mapeia ambientes em três dimensões, destacando anomalias estruturais, passagens ocultas e distorções espaciais.</p>",
+    "categoria": "ferramenta",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000005,
+  "_key": "!items!op2eqLaserVar001"
+}

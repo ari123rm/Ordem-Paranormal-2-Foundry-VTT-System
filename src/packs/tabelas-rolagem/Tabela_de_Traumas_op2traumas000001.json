@@ -1,0 +1,27 @@
+{
+  "name": "Tabela de Traumas",
+  "_id": "op2traumas000001",
+  "img": "icons/svg/daze.svg",
+  "description": "<p>Tabela de Traumas do Playtest Gamma v1.0 (1d20 + bônus de patamar).</p>",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 0,
+  "results": [
+    { "type": "text", "weight": 1, "range": [1, 5], "_id": "traumaRes0000001", "name": "Colapso Total", "img": "icons/svg/skull.svg", "description": "<p>Sua mente sucumbe ao horror.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000001" },
+    { "type": "text", "weight": 1, "range": [6, 6], "_id": "traumaRes0000002", "name": "TEPT", "img": "icons/svg/terror.svg", "description": "<p>Sempre que sofre dano emocional, aumenta esse dano em +1.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000002" },
+    { "type": "text", "weight": 1, "range": [7, 7], "_id": "traumaRes0000003", "name": "Degradação Cognitiva", "img": "icons/svg/down.svg", "description": "<p>Sofre -1 em Mente.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000003" },
+    { "type": "text", "weight": 1, "range": [8, 8], "_id": "traumaRes0000004", "name": "Mácula Psíquica", "img": "icons/svg/down.svg", "description": "<p>Sofre -1 em Emoção.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000004" },
+    { "type": "text", "weight": 1, "range": [9, 9], "_id": "traumaRes0000005", "name": "Chaga da Alma", "img": "icons/svg/daze.svg", "description": "<p>Reduz PD máximos em 2.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000005" },
+    { "type": "text", "weight": 1, "range": [10, 10], "_id": "traumaRes0000006", "name": "Retração Defensiva", "img": "icons/svg/down.svg", "description": "<p>Sofre -2 em Carisma (Persuasão) e Intuição.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000006" },
+    { "type": "text", "weight": 1, "range": [11, 13], "_id": "traumaRes0000007", "name": "Onda de Medo", "img": "icons/svg/terror.svg", "description": "<p>Recebe um d6 de pavor até o fim da cena.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000007" },
+    { "type": "text", "weight": 1, "range": [14, 15], "_id": "traumaRes0000008", "name": "Surto Psicótico", "img": "icons/svg/hazard.svg", "description": "<p>Deve gastar a próxima ação atacando um ser aleatório na cena.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000008" },
+    { "type": "text", "weight": 1, "range": [16, 17], "_id": "traumaRes0000009", "name": "Confusão", "img": "icons/svg/hazard.svg", "description": "<p>Fica confuso.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000009" },
+    { "type": "text", "weight": 1, "range": [18, 19], "_id": "traumaRes0000010", "name": "Estupor Catatônico", "img": "icons/svg/stoned.svg", "description": "<p>Perde a próxima ação.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000010" },
+    { "type": "text", "weight": 1, "range": [20, 20], "_id": "traumaRes0000011", "name": "Injeção de Ânimo", "img": "icons/svg/sun.svg", "description": "<p>Sem sequelas! Recupera 1 PD.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2traumas000001.traumaRes0000011" }
+  ],
+  "_key": "!tables!op2traumas000001"
+}

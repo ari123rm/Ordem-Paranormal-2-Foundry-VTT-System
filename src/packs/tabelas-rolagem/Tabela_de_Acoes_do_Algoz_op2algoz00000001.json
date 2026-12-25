@@ -1,0 +1,26 @@
+{
+  "name": "Tabela de Ações do Algoz",
+  "_id": "op2algoz00000001",
+  "img": "icons/svg/eye.svg",
+  "description": "<p>Tabela de ações do algoz em cenas de Furtividade (Playtest Gamma v1.0, p. 72).</p>",
+  "formula": "1d10",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 0,
+  "results": [
+    { "type": "text", "weight": 1, "range": [1, 1], "_id": "algozRes00000001", "name": "Dois Números", "img": "icons/svg/eye.svg", "description": "<p>O mestre fala dois números; descarte dados de esconderijo iguais.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000001" },
+    { "type": "text", "weight": 1, "range": [2, 2], "_id": "algozRes00000002", "name": "Aproximação", "img": "icons/svg/terror.svg", "description": "<p>Ficar parado: -2d6 PD (ou Presença Perturbadora). Sair: perde todos menos 1 dado.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000002" },
+    { "type": "text", "weight": 1, "range": [3, 3], "_id": "algozRes00000003", "name": "Procura +2 passos", "img": "icons/svg/eye.svg", "description": "<p>Procura todos com +2 passos.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000003" },
+    { "type": "text", "weight": 1, "range": [4, 4], "_id": "algozRes00000004", "name": "Procura +1 passo +1 dado", "img": "icons/svg/eye.svg", "description": "<p>Procura todos rolando 2 dados com +1 passo.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000004" },
+    { "type": "text", "weight": 1, "range": [5, 5], "_id": "algozRes00000005", "name": "Procura +2 dados", "img": "icons/svg/eye.svg", "description": "<p>Procura todos rolando 3 dados.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000005" },
+    { "type": "text", "weight": 1, "range": [6, 6], "_id": "algozRes00000006", "name": "Procura +1 passo", "img": "icons/svg/eye.svg", "description": "<p>Procura todos com +1 passo.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000006" },
+    { "type": "text", "weight": 1, "range": [7, 7], "_id": "algozRes00000007", "name": "Procura +1 dado", "img": "icons/svg/eye.svg", "description": "<p>Procura todos rolando 2 dados.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000007" },
+    { "type": "text", "weight": 1, "range": [8, 8], "_id": "algozRes00000008", "name": "Caçada Severa (1 alvo)", "img": "icons/svg/target.svg", "description": "<p>Procura 1 alvo com +3 passos (d12), +2/+1 dado (d10) ou +1/+2 dados (d8-).</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000008" },
+    { "type": "text", "weight": 1, "range": [9, 9], "_id": "algozRes00000009", "name": "Caçada Direta (1 alvo)", "img": "icons/svg/target.svg", "description": "<p>Procura 1 alvo com +2 passos (d12), +1/+1 dado (d10) ou +2 dados (d8-).</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000009" },
+    { "type": "text", "weight": 1, "range": [10, 10], "_id": "algozRes00000010", "name": "Pausa", "img": "icons/svg/clockwork.svg", "description": "<p>O algoz não procura nesta rodada.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2algoz00000001.algozRes00000010" }
+  ],
+  "_key": "!tables!op2algoz00000001"
+}

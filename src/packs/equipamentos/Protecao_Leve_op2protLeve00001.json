@@ -1,0 +1,24 @@
+{
+  "name": "Proteção Leve",
+  "type": "protecao",
+  "_id": "op2protLeve00001",
+  "img": "icons/equipment/chest/vest-leather-brown.webp",
+  "system": {
+    "description": "<p>Fornece 1 Ponto de Armadura (gaste 1 como ação livre para reduzir um dano em 10).</p>",
+    "treinamento": "simples",
+    "preco": 1,
+    "espacos": 1,
+    "quantidade": 1,
+    "paBonus": 1,
+    "rdBonus": 0,
+    "rdTipos": [],
+    "vestido": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 1000000,
+  "_key": "!items!op2protLeve00001"
+}

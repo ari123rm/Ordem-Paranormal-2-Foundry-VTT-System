@@ -1,0 +1,41 @@
+{
+  "name": "Espingarda",
+  "type": "arma",
+  "_id": "op2armaEsping001",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>Arma de fogo devastadora em curto alcance. Em crítico, causa +1d6 de dano (Cruel).</p>",
+    "treinamento": "taticas",
+    "proposito": "distancia",
+    "empunhadura": "duas-maos",
+    "alcance": "curto",
+    "preco": 3,
+    "espacos": 2,
+    "quantidade": 1,
+    "danoMod": 5,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": [
+      "disparo",
+      "fogo",
+      "cruel"
+    ],
+    "municao": {
+      "value": 6,
+      "max": 6,
+      "tipo": "cartuchos"
+    },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000020,
+  "_key": "!items!op2armaEsping001"
+}

@@ -1,90 +1,185 @@
-// sheets/components/actor-sheet/HeaderSection.tsx
-import React, { useEffect } from "react";
+import React from "react";
 import styles from "./HeaderSection.module.scss";
-import { syncProfileGrants } from "./utils"; 
+import { PATAMAR_LABELS, SYSTEM_ID, type Patamar } from "../../../rules/constants";
+import { removeAllPerfilItems } from "../../../automation/profile-service";
+import { type CharacterSystemData, type Op2ActorLike } from "../../../types/models";
 
-export const HeaderSection = ({ actor, system, updateField }: any) => {
-  
-  // Encontra o item do tipo Perfil dentro do Ator
-  const perfilItem = actor.items.find((i: any) => i.type === "perfil");
+interface HeaderSectionProps {
+  actor: Op2ActorLike;
+  system: CharacterSystemData;
+  updateField: (path: string, value: unknown) => Promise<unknown>;
+  isEditMode: boolean;
+  onToggleEditMode: () => void;
+}
 
-  // Hook poderoso: Sempre que o Perfil mudar (ou o Nível do ator), ele atualiza as cores e concede os itens
-  useEffect(() => {
-    if (perfilItem) {
-      // Se a cor do perfil for diferente da cor atual da ficha, ele força a atualização
-      if (perfilItem.system.themeColor && system.themeColor !== perfilItem.system.themeColor) {
-        updateField("themeColor", perfilItem.system.themeColor);
-      }
-      
-      // Sincroniza as habilidades (Motor de Level Up)
-      syncProfileGrants(actor, system.nivel);
-    }
-  }, [perfilItem?.id, perfilItem?.system?.themeColor, system.nivel]);
+export const HeaderSection: React.FC<HeaderSectionProps> = ({
+  actor,
+  system,
+  updateField,
+  isEditMode,
+  onToggleEditMode
+}) => {
+  const perfilItem = actor.items.find((i) => i.type === "perfil");
+  const vocacaoItem = actor.items.find((i) => i.type === "vocacao");
+  const patamarKey = (actor.op2Derived?.patamarEfetivo ?? "iniciante") as Patamar;
 
   const openPerfilCompendium = () => {
-    const pack = game.packs.get("ordemparanormal-v2.perfis");
+    const pack = game.packs?.get(`${SYSTEM_ID}.perfis`);
     if (pack) {
-      pack.render(true);
+      void pack.render(true);
     } else {
-      ui.notifications?.warn("Compêndio de perfis (ordemparanormal-v2.perfis) não foi encontrado!");
+      ui.notifications?.warn(`Compêndio de perfis (${SYSTEM_ID}.perfis) não encontrado.`);
     }
   };
 
-  const removePerfil = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Impede de abrir o compêndio ao clicar no X
-    if (perfilItem) actor.deleteEmbeddedDocuments("Item", [perfilItem.id]);
+  const handleRemovePerfil = () => {
+    void removeAllPerfilItems(actor);
   };
+
+  const perfilDisplay = perfilItem ? perfilItem.name : system.perfil || "";
+  const vocacaoDisplay = vocacaoItem ? vocacaoItem.name : system.vocacao || system.ocupacao || "";
 
   return (
     <header className={styles.headerTop}>
-      <div className={styles.nameAndColor}>
-        <input className={styles.charName} type="text" value={actor.name} onChange={(e) => actor.update({ name: e.target.value })} placeholder="NOME" />
-        
-        {/* O ColorPicker manual só aparece se o jogador NÃO tiver um perfil equipado */}
-        {!perfilItem && (
-          <input type="color" className={styles.colorPicker} value={system.themeColor} onChange={(e) => updateField("themeColor", e.target.value)} title="Cor do Tema" />
+      <div className={styles.identity}>
+        {isEditMode ? (
+          <input
+            className={styles.charName}
+            type="text"
+            value={actor.name ?? ""}
+            onChange={(e) => void actor.update({ name: e.target.value })}
+            placeholder="NOME DO AGENTE"
+            aria-label="Nome do personagem"
+          />
+        ) : (
+          <h1 className={styles.charNameRead}>{actor.name || "Sem nome"}</h1>
         )}
+        {isEditMode && !perfilItem && (
+          <input
+            type="color"
+            className={styles.colorPicker}
+            value={system.themeColor}
+            onChange={(e) => void updateField("themeColor", e.target.value)}
+            title="Cor do Tema"
+            aria-label="Cor do tema"
+          />
+        )}
+        <span className={styles.patamarBadge} title="Patamar atual">
+          {PATAMAR_LABELS[patamarKey] ?? patamarKey}
+        </span>
       </div>
-      
-      <div className={styles.headerInfo}>
-        
-        {/* BOTÃO DO PERFIL CLICÁVEL */}
-        <div 
-          className={styles.headerInput} 
-          onClick={openPerfilCompendium}
-          title={perfilItem ? "Clique para abrir o Compêndio e trocar o Perfil" : "Clique para selecionar um Perfil"}
-          style={{ 
-            cursor: "pointer", 
-            display: "flex", 
-            alignItems: "center", 
-            justifyContent: "center", 
-            borderBottom: `1px dashed ${system.themeColor}`,
-            padding: "0 8px",
-            minWidth: "120px"
-          }}
-        >
-          {perfilItem ? perfilItem.name : "Selecionar Perfil"}
-          
-          {perfilItem && (
-            <i 
-              className="fas fa-times" 
-              style={{ color: "#f44336", fontSize: "0.85rem", marginLeft: "8px", opacity: 0.7 }} 
-              onClick={removePerfil}
-              title="Remover Perfil"
-            ></i>
+
+      <div className={styles.metaStrip}>
+        <div className={styles.metaField}>
+          <span className={styles.metaLabel}>Perfil</span>
+          {isEditMode ? (
+            <div className={styles.perfilGroup}>
+              <button
+                type="button"
+                className={`${styles.perfilBtn} ${perfilDisplay ? styles.hasPerfil : ""}`}
+                onClick={openPerfilCompendium}
+                title={
+                  perfilDisplay
+                    ? "Clique para abrir o compêndio e trocar o Perfil"
+                    : "Clique para selecionar um Perfil"
+                }
+              >
+                <span className={styles.perfilText}>
+                  {perfilDisplay || "Selecionar"}
+                </span>
+              </button>
+              {perfilDisplay && (
+                <button
+                  type="button"
+                  className={styles.removePerfilBtn}
+                  onClick={handleRemovePerfil}
+                  title="Remover Perfil"
+                  aria-label="Remover perfil"
+                >
+                  <i className="fas fa-times" aria-hidden="true"></i>
+                </button>
+              )}
+            </div>
+          ) : (
+            <span className={styles.metaRead}>{perfilDisplay || "—"}</span>
           )}
         </div>
-        
-        <span> </span>
-        <input className={styles.headerInput} type="text" value={system.ocupacao} onChange={(e) => updateField("ocupacao", e.target.value)} placeholder="Ocupação" />
-        
-        <span className={styles.lvlText}>NÍVEL</span>
-        <input 
-          className={styles.levelInput} 
-          type="number" 
-          value={system.nivel} 
-          onChange={(e) => updateField("nivel", Number(e.target.value))} 
-        />
+
+        <label className={styles.metaField}>
+          <span className={styles.metaLabel}>Vocação</span>
+          {isEditMode ? (
+            <input
+              className={styles.metaInput}
+              type="text"
+              value={vocacaoDisplay}
+              readOnly={Boolean(vocacaoItem)}
+              onChange={(e) => {
+                if (!vocacaoItem) void updateField("vocacao", e.target.value);
+              }}
+              placeholder="—"
+              title={vocacaoItem ? "Definida pelo item de Vocação" : "Vocação"}
+            />
+          ) : (
+            <span className={styles.metaRead}>{vocacaoDisplay || "—"}</span>
+          )}
+        </label>
+
+        <label className={styles.metaField}>
+          <span className={styles.metaLabel}>NEX</span>
+          {isEditMode ? (
+            <div className={styles.nexWrap}>
+              <input
+                className={styles.numInput}
+                type="number"
+                min={0}
+                max={100}
+                step={5}
+                value={system.nex ?? 5}
+                onChange={(e) => void updateField("nex", Number(e.target.value))}
+                title="Nível de Exposição Paranormal (NEX%)"
+              />
+              <span className={styles.nexSuffix}>%</span>
+            </div>
+          ) : (
+            <span className={styles.metaRead}>{system.nex ?? 5}%</span>
+          )}
+        </label>
+
+        <label className={styles.metaField}>
+          <span className={styles.metaLabel}>NV</span>
+          {isEditMode ? (
+            <input
+              className={styles.levelInput}
+              type="number"
+              min={1}
+              max={10}
+              value={system.nivel}
+              onChange={(e) =>
+                void updateField("nivel", Math.max(1, Math.min(10, Number(e.target.value))))
+              }
+              title="Nível (1–10)"
+            />
+          ) : (
+            <span className={styles.levelRead}>{system.nivel}</span>
+          )}
+        </label>
+
+        {actor.isOwner && (
+          <button
+            type="button"
+            className={`${styles.modeToggle} ${isEditMode ? styles.isEditing : ""}`}
+            onClick={onToggleEditMode}
+            aria-pressed={isEditMode}
+            title={
+              isEditMode
+                ? "Voltar ao Modo de Uso (clicar para rolar/usar)"
+                : "Ativar Modo Edição (alterar nome, atributos, perícias e máximos)"
+            }
+          >
+            <i className={`fas ${isEditMode ? "fa-pen" : "fa-lock"}`} aria-hidden="true"></i>
+            <span>{isEditMode ? "Edição" : "Uso"}</span>
+          </button>
+        )}
       </div>
     </header>
   );

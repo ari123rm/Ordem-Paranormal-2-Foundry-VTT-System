@@ -1,0 +1,50 @@
+{
+  "name": "Olhar Intimidador",
+  "type": "habilidade",
+  "_id": "op2habOlharInt01",
+  "img": "icons/svg/terror.svg",
+  "system": {
+    "description": "<p>Encara o oponente com determinação cortante. Se falhar em Disciplina, o alvo fica com <strong>Emoção Enfraquecida</strong>.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "Curto",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "atributoChave": "emocao",
+    "testeResistencia": {
+      "ativo": true,
+      "pericia": "disciplina",
+      "efeito": "evita"
+    },
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "enfraquecido-emocao",
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [
+      {
+        "amount": 2,
+        "type": "PD"
+      }
+    ],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900005,
+  "_key": "!items!op2habOlharInt01"
+}

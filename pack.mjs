@@ -2,7 +2,7 @@ import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import fs from "fs";
 import path from "path";
 
-const packs = ["habilidades", "perfis", "tabelas-rolagem"];
+const packs = ["habilidades", "perfis", "equipamentos", "tabelas-rolagem"];
 
 async function run() {
   console.log("📦 Reconstruindo compêndios (JSON -> LevelDB)...");

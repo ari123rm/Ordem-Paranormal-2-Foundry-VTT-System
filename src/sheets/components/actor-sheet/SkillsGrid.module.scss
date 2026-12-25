@@ -1,197 +1,278 @@
 .skillsSection {
-  margin-top: 1rem;
-  border-top: 1px solid var(--op2-border);
-  padding-top: 1rem;
-  
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--op2-border-subtle);
+}
+
+.sectionHeading {
+  margin: 0;
+  padding-left: 0.55rem;
+  border-left: 3px solid var(--theme-color);
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--op2-text-sec);
+  line-height: 1.2;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+@container sheet-main (inline-size < 740px) {
   .skillsGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.8rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container sheet-main (inline-size < 520px) {
+  .skillsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skillRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  min-height: 40px;
+  padding: 0.25rem 0.45rem 0.25rem 0.55rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  background: var(--op2-surface-1);
+  border: 1px solid var(--op2-border-subtle);
+  min-width: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--op2-border);
+    background: color-mix(in srgb, var(--op2-surface-1) 80%, var(--op2-hover-bg));
+  }
+}
+
+.skillCardBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  height: auto !important;
+  min-height: 40px !important;
+  padding: 0.25rem 0.45rem 0.25rem 0.55rem !important;
+  border-radius: var(--op2-radius-sm, 6px);
+  background: var(--op2-surface-1);
+  border: 1px solid var(--op2-border-subtle);
+  color: var(--op2-text-main);
+  font-family: var(--op2-font-ui, sans-serif);
+  min-width: 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--theme-color);
+    background: var(--op2-hover-bg);
   }
 
-  .themeBadge {
-    background-color: var(--theme-color);
-    color: white;
-    font-weight: bold;
-    padding: 4px 12px;
-    display: inline-block;
-    clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 1px;
+  }
+}
+
+.skillLabelText {
+  max-width: 100%;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--op2-text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subRead {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--op2-text-sec);
+  line-height: 1.1;
+}
+
+.staticDieSm {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  i {
+    position: absolute;
+    font-size: 1.75rem;
+    color: var(--theme-color);
+    opacity: 0.92;
   }
 
-  .skillRow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    padding: 0.6rem 0.4rem;
-    border-radius: 6px;
-    background: var(--op2-bg-card);
-    border: 1px solid var(--op2-border);
+  strong {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.9),
+      0 0 4px rgba(0, 0, 0, 0.75);
+  }
+}
 
-    .rollableName {
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-      text-align: center;
-      color: var(--op2-text-main);
-      &:hover { color: white; text-shadow: 0 0 6px var(--theme-color); }
-    }
+.basePillRead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  color: var(--op2-text-sec);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
 
-    .subSelectWrapper {
-      display: flex;
-      justify-content: center;
-      width: 100%;
+.skillInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
 
-      .subSelectDropdown {
-        appearance: auto !important; /* Mantém a setinha padrão para baixo do navegador */
-        -webkit-appearance: menulist !important;
-        background: transparent !important;
-        color: var(--theme-color) !important;
-        border: none !important;
-        border-bottom: 1px dashed var(--op2-border) !important;
-        font-family: inherit;
-        font-size: 0.75rem;
-        font-weight: bold;
-        cursor: pointer;
-        padding: 0 4px;
-        text-align: center;
-        text-align-last: center; /* Centraliza o texto no select */
-        width: auto;
-        max-width: 110px;
+.rollableName {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0;
+  max-width: 100%;
+  cursor: pointer;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--op2-text-main);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s ease;
 
-        &:focus {
-          outline: none !important;
-          border-bottom-color: var(--theme-color) !important;
-        }
+  &:hover {
+    color: var(--theme-color);
+  }
 
-        option {
-          background: var(--op2-bg-sec);
-          color: white;
-        }
-      }
-    }
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
 
-    /* Espaçador invisível para manter a altura dos cards de perícias alinhados */
-    .emptySubPlaceholder {
-      height: 18px;
-    }
+.subSelect {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: 1px dashed var(--op2-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 2px 0 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  max-width: 100%;
+  color: var(--op2-text-sec) !important;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.15;
 
-    /* Container elegante com setinhas para a Aptidão */
-    .aptidaoInlineHeader {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-      white-space: nowrap;
+  &::picker-icon {
+    display: none;
+  }
 
-      .rollableName {
-        font-size: 0.85rem;
-        font-weight: bold;
-        letter-spacing: 0.5px;
-        cursor: pointer;
-        &:hover { color: white; text-shadow: 0 0 6px var(--theme-color); }
-      }
+  &:hover,
+  &:focus-visible {
+    color: var(--theme-color) !important;
+    border-bottom-color: var(--theme-color) !important;
+    outline: none;
+  }
 
-      .subSelectInline {
-        appearance: auto !important;
-        -webkit-appearance: menulist !important;
-        background: transparent !important;
-        color: var(--theme-color) !important;
-        border: none !important;
-        border-bottom: 1px dashed rgba(255, 255, 255, 0.2) !important;
-        font-family: inherit;
-        font-size: 0.7rem;
-        font-weight: bold;
-        cursor: pointer;
-        padding: 0;
-        text-align: left;
-        width: auto;
-        max-width: 95px;
+  option {
+    background: var(--op2-bg-sec);
+    color: var(--op2-text-main);
+  }
+}
 
-        &:focus {
-          outline: none !important;
-          border-bottom-color: var(--theme-color) !important;
-        }
+.skillControls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
 
-        option {
-          background: var(--op2-bg-sec);
-          color: white;
-        }
-      }
-    }
+.baseSelect {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: var(--op2-surface-2) !important;
+  background-image: none !important;
+  color: var(--op2-text-sec) !important;
+  border: 1px solid var(--op2-border-subtle) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 2px 5px !important;
+  height: 22px !important;
+  width: auto !important;
+  min-width: 48px;
+  text-align: center;
+  text-align-last: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
 
-    .skillControlsHorizontal {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
+  &::picker-icon {
+    display: none;
+  }
 
-    .baseSelectorWrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.1rem;
+  &:hover {
+    border-color: var(--op2-border) !important;
+    color: var(--op2-text-main) !important;
+  }
 
-      .plusSign { color: #666; font-weight: bold; font-size: 1rem; }
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 1px;
+  }
 
-      .dimmedDice {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        pointer-events: none;
-
-        .diceBgIcon {
-          position: absolute;
-          font-size: 1.7rem;
-          color: #444;
-          opacity: 0.9;
-          z-index: 1;
-          font-weight: 900 !important;
-        }
-
-        .staticDiceValue {
-          position: relative;
-          z-index: 2;
-          color: #ccc;
-          font-weight: bold;
-          font-size: 0.85rem;
-          text-shadow: 1px 1px 1px black;
-        }
-      }
-
-      select.baseSelect {
-        appearance: none !important;
-        -webkit-appearance: none !important;
-        background: transparent !important;
-        color: var(--op2-text-sec) !important;
-        border: none !important;
-        border-bottom: 1px dashed var(--op2-border) !important;
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: bold;
-        cursor: pointer;
-        padding: 0; 
-        text-align: center; 
-        width: 34px;
-        margin-left: 0.1rem;
-        
-        &:focus { 
-          outline: none !important; 
-          box-shadow: none !important;
-          color: var(--theme-color) !important; 
-          border-bottom-color: var(--theme-color) !important; 
-        }
-        option { background: var(--op2-bg-sec); color: var(--op2-text-main); }
-      }
-    }
+  option {
+    background: var(--op2-bg-sec);
+    color: var(--op2-text-main);
   }
 }

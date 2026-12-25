@@ -1,0 +1,31 @@
+{
+  "name": "Lança",
+  "type": "arma",
+  "_id": "op2armaLanca0001",
+  "img": "icons/weapons/polearms/spear-flared-steel.webp",
+  "system": {
+    "description": "<p>Arma histórica perfurante e alongada.</p>",
+    "treinamento": "historicas",
+    "proposito": "corpo-a-corpo",
+    "empunhadura": "duas-maos",
+    "alcance": "curto",
+    "preco": 2,
+    "espacos": 2,
+    "quantidade": 1,
+    "danoMod": 3,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["alongada", "arremessavel"],
+    "municao": { "value": 0, "max": 0, "tipo": "" },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 500000,
+  "_key": "!items!op2armaLanca0001"
+}

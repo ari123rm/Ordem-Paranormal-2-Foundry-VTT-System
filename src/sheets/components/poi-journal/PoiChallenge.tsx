@@ -29,16 +29,47 @@ const renderChallengeText = (text: string) => {
   });
 };
 
-export const PoiChallenge = ({ 
-  challenges = [], isEditable, updateField, addChallenge, removeChallenge, 
+interface ChallengeTableTask {
+  col1: string;
+  col2: string;
+}
+
+interface ChallengeItem {
+  type?: string;
+  title?: string;
+  subtitle?: string;
+  badge?: string;
+  description?: string;
+  col1Name?: string;
+  col2Name?: string;
+  tasks?: string[];
+  tableTasks?: ChallengeTableTask[];
+}
+
+interface PoiChallengeProps {
+  challenges?: ChallengeItem[];
+  isEditable: boolean;
+  addChallenge: () => void;
+  removeChallenge: (cIdx: number) => void;
+  addTask: (cIdx: number) => void;
+  updateTask: (cIdx: number, tIdx: number, val: string) => void;
+  removeTask: (cIdx: number, tIdx: number) => void;
+  updateChallengeField: (cIdx: number, key: string, val: string) => void;
+  addTableTask: (cIdx: number) => void;
+  updateTableTask: (cIdx: number, tIdx: number, key: string, val: string) => void;
+  removeTableTask: (cIdx: number, tIdx: number) => void;
+}
+
+export const PoiChallenge: React.FC<PoiChallengeProps> = ({
+  challenges = [], isEditable, addChallenge, removeChallenge,
   addTask, updateTask, removeTask, updateChallengeField,
-  addTableTask, updateTableTask, removeTableTask 
-}: any) => {
+  addTableTask, updateTableTask, removeTableTask
+}) => {
   if (!isEditable && challenges.length === 0) return null;
 
   return (
     <div className={styles.challengesContainer}>
-      {challenges.map((chal: any, cIdx: number) => {
+      {challenges.map((chal: ChallengeItem, cIdx: number) => {
         const type = chal.type || "simple";
         const isTable = type === "table";
         const simpleTasks = chal.tasks || [];
@@ -114,7 +145,7 @@ export const PoiChallenge = ({
               </tr>
               
               {isTable ? (
-                tableTasks.map((t: any, tIdx: number) => (
+                tableTasks.map((t: ChallengeTableTask, tIdx: number) => (
                   <tr key={`tbl-${tIdx}`}>
                     <td className={styles.tableDataCellCenter}>
                       {isEditable ? <input defaultValue={t.col1} placeholder="Ex: 10+" onBlur={e => updateTableTask(cIdx, tIdx, "col1", e.target.value)} /> : renderChallengeText(t.col1)}

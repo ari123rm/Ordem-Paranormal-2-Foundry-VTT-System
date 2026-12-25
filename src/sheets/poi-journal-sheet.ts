@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { PoiJournalApp } from "./components/PoiJournalSheetApp";
+import { SYSTEM_ID } from "../rules/constants";
 
 export class PoiJournalSheet extends JournalPageSheet {
   #root: Root | null = null;
@@ -11,7 +12,7 @@ export class PoiJournalSheet extends JournalPageSheet {
 
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["fvtt-ts-react-boilerplate", "sheet", "journal-entry-page", "poi"],
+      classes: [SYSTEM_ID, "sheet", "journal-entry-page", "poi"],
       template: "templates/journal/page-text-view.html"
     });
   }
@@ -20,7 +21,7 @@ export class PoiJournalSheet extends JournalPageSheet {
     return super.getData(options);
   }
 
-  override async _renderInner(data: any) {
+  override async _renderInner() {
     return $(`<div class="poi-react-container" style="height: 100%; display: flex; flex-direction: column; overflow-y: hidden;"></div>`);
   }
 
@@ -46,7 +47,7 @@ export class PoiJournalSheet extends JournalPageSheet {
     }));
   }
 
-  override async close(options: any = {}) {
+  override async close(options: Record<string, unknown> = {}) {
     this.#root?.unmount();
     this.#root = null;
     return super.close(options);

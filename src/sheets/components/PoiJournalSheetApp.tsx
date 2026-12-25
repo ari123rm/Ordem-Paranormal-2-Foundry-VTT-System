@@ -5,121 +5,161 @@ import { PoiChallenge } from "./poi-journal/PoiChallenge";
 import { PoiSkillsTable } from "./poi-journal/PoiSkillsTable";
 import { EnrichedHtml } from "./actor-sheet/EnrichedHtml";
 
-export const PoiJournalApp = ({ page, isEditable, sheetInstance }: { page: any, isEditable: boolean, sheetInstance: any }) => {
-  const system = page.system;
+interface PoiSystemData {
+  subtitle?: string;
+  challenges?: Array<{
+    type?: string;
+    title?: string;
+    subtitle?: string;
+    badge?: string;
+    description?: string;
+    col1Name?: string;
+    col2Name?: string;
+    tasks?: string[];
+    tableTasks?: Array<{ col1: string; col2: string }>;
+  }>;
+  skillGroups?: Array<{
+    skills: string[];
+    customLabel?: string;
+    checks: Array<{ dt: string | number; info: string }>;
+  }>;
+  description?: string;
+}
+
+interface PoiSheetInstance {
+  savedScrollTop?: number;
+}
+
+interface ProseMirrorEl extends HTMLElement {
+  document: unknown;
+  collaborate: boolean;
+  value: string;
+}
+
+export const PoiJournalApp: React.FC<{
+  page: JournalEntryPage.Implementation;
+  isEditable: boolean;
+  sheetInstance: PoiSheetInstance;
+}> = ({ page, isEditable, sheetInstance }) => {
+  const system = page.system as unknown as PoiSystemData;
   const editorRef = useRef<HTMLElement>(null);
-  
-  // Referência nova para a barra de rolagem
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const updateField = (path: string, value: any) => page.update({ [`system.${path}`]: value });
+  const updateField = (path: string, value: unknown) =>
+    page.update({ [`system.${path}`]: value } as never);
 
-  // === MAGIA DO SCROLL: Restaura a posição salva instantaneamente ===
   useEffect(() => {
     if (scrollRef.current && sheetInstance?.savedScrollTop) {
       scrollRef.current.scrollTop = sheetInstance.savedScrollTop;
     }
   }, []);
 
-  // Grava o scroll na memória sempre que mexer a tela
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     if (sheetInstance) {
       sheetInstance.savedScrollTop = (e.target as HTMLDivElement).scrollTop;
     }
   };
 
-  // --- LÓGICA DE MÚLTIPLOS DESAFIOS ---
   const addChallenge = () => {
-    updateField("challenges", [...(system.challenges || []), { type: "simple", title: "DESAFIO DE ACESSO", subtitle: "PORTA TRANCADA", tasks: [""] }]);
+    void updateField("challenges", [
+      ...(system.challenges || []),
+      { type: "simple", title: "DESAFIO DE ACESSO", subtitle: "PORTA TRANCADA", tasks: [""] }
+    ]);
   };
   const removeChallenge = (cIdx: number) => {
-    updateField("challenges", (system.challenges || []).filter((_, i) => i !== cIdx));
+    void updateField(
+      "challenges",
+      (system.challenges || []).filter((_, i) => i !== cIdx)
+    );
   };
   const updateChallengeField = (cIdx: number, key: string, val: string) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
+    const chals = foundry.utils.deepClone(system.challenges || []) as Array<Record<string, unknown>>;
     chals[cIdx][key] = val;
-    updateField("challenges", chals);
+    void updateField("challenges", chals);
   };
   const addTask = (cIdx: number) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
-    chals[cIdx].tasks.push("Nova Tarefa");
-    updateField("challenges", chals);
+    const chals = foundry.utils.deepClone(system.challenges || []);
+    chals[cIdx].tasks = [...(chals[cIdx].tasks || []), "Nova Tarefa"];
+    void updateField("challenges", chals);
   };
   const updateTask = (cIdx: number, tIdx: number, val: string) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
-    chals[cIdx].tasks[tIdx] = val;
-    updateField("challenges", chals);
+    const chals = foundry.utils.deepClone(system.challenges || []);
+    if (!chals[cIdx].tasks) chals[cIdx].tasks = [];
+    chals[cIdx].tasks![tIdx] = val;
+    void updateField("challenges", chals);
   };
   const removeTask = (cIdx: number, tIdx: number) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
-    chals[cIdx].tasks.splice(tIdx, 1);
-    updateField("challenges", chals);
+    const chals = foundry.utils.deepClone(system.challenges || []);
+    chals[cIdx].tasks?.splice(tIdx, 1);
+    void updateField("challenges", chals);
   };
 
   const addTableTask = (cIdx: number) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
+    const chals = foundry.utils.deepClone(system.challenges || []);
     if (!chals[cIdx].tableTasks) chals[cIdx].tableTasks = [];
-    chals[cIdx].tableTasks.push({ col1: "", col2: "" });
-    updateField("challenges", chals);
+    chals[cIdx].tableTasks!.push({ col1: "", col2: "" });
+    void updateField("challenges", chals);
   };
   const updateTableTask = (cIdx: number, tIdx: number, key: string, val: string) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
-    chals[cIdx].tableTasks[tIdx][key] = val;
-    updateField("challenges", chals);
+    const chals = foundry.utils.deepClone(system.challenges || []);
+    if (!chals[cIdx].tableTasks) chals[cIdx].tableTasks = [];
+    (chals[cIdx].tableTasks![tIdx] as Record<string, string>)[key] = val;
+    void updateField("challenges", chals);
   };
   const removeTableTask = (cIdx: number, tIdx: number) => {
-    const chals = JSON.parse(JSON.stringify(system.challenges || []));
-    chals[cIdx].tableTasks.splice(tIdx, 1);
-    updateField("challenges", chals);
+    const chals = foundry.utils.deepClone(system.challenges || []);
+    chals[cIdx].tableTasks?.splice(tIdx, 1);
+    void updateField("challenges", chals);
   };
 
-  // --- LÓGICA DE PERÍCIAS ---
   const addSkillGroup = () => {
-    updateField("skillGroups", [...(system.skillGroups || []), { skills: [], customLabel: "", checks: [{ dt: 10, info: "" }] }]);
+    void updateField("skillGroups", [
+      ...(system.skillGroups || []),
+      { skills: [], customLabel: "", checks: [{ dt: "10", info: "" }] }
+    ]);
   };
   const removeSkillGroup = (gIdx: number) => {
-    updateField("skillGroups", (system.skillGroups || []).filter((_, i: number) => i !== gIdx));
+    void updateField(
+      "skillGroups",
+      (system.skillGroups || []).filter((_, i) => i !== gIdx)
+    );
   };
   const addCheckToGroup = (gIdx: number) => {
-    const groups = JSON.parse(JSON.stringify(system.skillGroups || []));
-    groups[gIdx].checks.push({ dt: 10, info: "" });
-    updateField("skillGroups", groups);
+    const groups = foundry.utils.deepClone(system.skillGroups || []);
+    groups[gIdx].checks.push({ dt: "10", info: "" });
+    void updateField("skillGroups", groups);
   };
-  const updateCheck = (gIdx: number, cIdx: number, key: string, val: any) => {
-    const groups = JSON.parse(JSON.stringify(system.skillGroups || []));
-    groups[gIdx].checks[cIdx][key] = val;
-    updateField("skillGroups", groups);
+  const updateCheck = (gIdx: number, cIdx: number, key: string, val: string) => {
+    const groups = foundry.utils.deepClone(system.skillGroups || []);
+    (groups[gIdx].checks[cIdx] as Record<string, unknown>)[key] = val;
+    void updateField("skillGroups", groups);
   };
   const removeCheck = (gIdx: number, cIdx: number) => {
-    const groups = JSON.parse(JSON.stringify(system.skillGroups || []));
+    const groups = foundry.utils.deepClone(system.skillGroups || []);
     groups[gIdx].checks.splice(cIdx, 1);
-    updateField("skillGroups", groups);
+    void updateField("skillGroups", groups);
   };
   const toggleSkill = (gIdx: number, skill: string) => {
-    const groups = JSON.parse(JSON.stringify(system.skillGroups || []));
+    const groups = foundry.utils.deepClone(system.skillGroups || []);
     const skills = groups[gIdx].skills || [];
-    if (skills.includes(skill)) {
-      groups[gIdx].skills = skills.filter((s: string) => s !== skill);
-    } else {
-      groups[gIdx].skills.push(skill);
-    }
-    updateField("skillGroups", groups);
+    groups[gIdx].skills = skills.includes(skill)
+      ? skills.filter((s) => s !== skill)
+      : [...skills, skill];
+    void updateField("skillGroups", groups);
   };
-
   const updateGroupLabel = (gIdx: number, val: string) => {
-    const groups = JSON.parse(JSON.stringify(system.skillGroups || []));
+    const groups = foundry.utils.deepClone(system.skillGroups || []);
     groups[gIdx].customLabel = val;
-    updateField("skillGroups", groups);
+    void updateField("skillGroups", groups);
   };
 
-  // --- CONTROLE ABSOLUTO DO PROSEMIRROR ---
   useEffect(() => {
-    const el = editorRef.current as any;
+    const el = editorRef.current as ProseMirrorEl | null;
     if (!el) return;
-    el.document = page; 
-    el.collaborate = false; 
+    el.document = page;
+    el.collaborate = false;
     el.value = system.description || "";
-    
+
     if (!isEditable) {
       el.removeAttribute("toggled");
       el.setAttribute("editable", "false");
@@ -128,24 +168,22 @@ export const PoiJournalApp = ({ page, isEditable, sheetInstance }: { page: any, 
       el.setAttribute("editable", "true");
     }
 
-    const handleChange = (e: any) => updateField("description", e.target.value);
+    const handleChange = (e: Event) => {
+      const target = e.target as { value?: string };
+      if (target.value !== undefined) void updateField("description", target.value);
+    };
     el.addEventListener("change", handleChange);
     return () => el.removeEventListener("change", handleChange);
   }, [isEditable]);
 
   return (
-    <div 
-      ref={scrollRef} 
-      className={styles.poiContainer} 
-      onScroll={handleScroll} // Associa o evento de scroll
-    >
+    <div ref={scrollRef} className={styles.poiContainer} onScroll={handleScroll}>
       <PoiHeader page={page} system={system} isEditable={isEditable} updateField={updateField} />
 
       <div className={styles.contentWrapper}>
-        <PoiChallenge 
-          challenges={system.challenges} 
-          isEditable={isEditable} 
-          updateField={updateField} 
+        <PoiChallenge
+          challenges={system.challenges}
+          isEditable={isEditable}
           addChallenge={addChallenge}
           removeChallenge={removeChallenge}
           addTask={addTask}
@@ -157,26 +195,26 @@ export const PoiJournalApp = ({ page, isEditable, sheetInstance }: { page: any, 
           removeTableTask={removeTableTask}
         />
 
-        <PoiSkillsTable 
-          skillGroups={system.skillGroups} 
-          isEditable={isEditable} 
-          updateField={updateField} 
-          addSkillGroup={addSkillGroup} 
-          removeSkillGroup={removeSkillGroup} 
-          addCheckToGroup={addCheckToGroup} 
-          updateCheck={updateCheck} 
-          removeCheck={removeCheck} 
-          toggleSkill={toggleSkill} 
-          updateGroupLabel={updateGroupLabel} /* <--- NÃO ESQUEÇA DE PASSAR ISSO AQUI */
+        <PoiSkillsTable
+          skillGroups={system.skillGroups}
+          isEditable={isEditable}
+          addSkillGroup={addSkillGroup}
+          removeSkillGroup={removeSkillGroup}
+          addCheckToGroup={addCheckToGroup}
+          updateCheck={updateCheck}
+          removeCheck={removeCheck}
+          toggleSkill={toggleSkill}
+          updateGroupLabel={updateGroupLabel}
         />
 
-        {/* DESCRIÇÃO DO LIVRO */}
         <div className={styles.poiDescription}>
-          <div className={styles.iconCol}><i className="fas fa-book-open"></i></div>
+          <div className={styles.iconCol}>
+            <i className="fas fa-book-open"></i>
+          </div>
           <div className={styles.editorCol}>
             {isEditable ? (
-              React.createElement("prose-mirror", { 
-                ref: editorRef, 
+              React.createElement("prose-mirror", {
+                ref: editorRef,
                 name: "system.description"
               })
             ) : (

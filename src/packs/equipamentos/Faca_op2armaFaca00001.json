@@ -1,0 +1,31 @@
+{
+  "name": "Faca",
+  "type": "arma",
+  "_id": "op2armaFaca00001",
+  "img": "icons/weapons/daggers/dagger-straight-blue.webp",
+  "system": {
+    "description": "<p>Arma simples, pequena e arremessável.</p>",
+    "treinamento": "simples",
+    "proposito": "corpo-a-corpo",
+    "empunhadura": "uma-mao",
+    "alcance": "curto",
+    "preco": 1,
+    "espacos": 1,
+    "quantidade": 1,
+    "danoMod": 1,
+    "danoTipo": "corte",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["pequena", "arremessavel"],
+    "municao": { "value": 0, "max": 0, "tipo": "" },
+    "equipado": true,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 200000,
+  "_key": "!items!op2armaFaca00001"
+}

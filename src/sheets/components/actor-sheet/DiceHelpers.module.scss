@@ -1,41 +1,97 @@
 .diceSelectWrapper {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 45px;
-  height: 45px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:has(.cleanSelect:focus-visible) {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+  }
 
   .diceBgIcon {
     position: absolute;
-    font-size: 2.2rem;
     color: var(--theme-color);
     z-index: 1;
-    opacity: 0.9;
+    opacity: 0.92;
+    pointer-events: none;
+    line-height: 1;
   }
 
   .cleanSelect {
     position: relative;
     z-index: 2;
-    appearance: none;
-    -webkit-appearance: none;
-    background: transparent;
-    color: var(--op2-text-main);
-    border: none;
-    font-family: inherit;
-    font-size: 1.2rem;
-    font-weight: bold;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: var(--op2-font-ui, sans-serif);
+    font-weight: 700;
     text-align: center;
+    text-align-last: center;
     cursor: pointer;
-    width: 100%;
-    height: 100%;
-    text-shadow: 1px 1px 2px var(--op2-shadow), -1px -1px 2px var(--op2-shadow), 0px 0px 4px var(--op2-shadow);
+    width: 100% !important;
+    height: 100% !important;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.9),
+      0 0 4px rgba(0, 0, 0, 0.75);
 
-    &:focus { outline: none; }
+    &::picker-icon {
+      display: none;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none !important;
+    }
+
     option {
       background: var(--op2-bg-sec);
       color: var(--op2-text-main);
       text-shadow: none;
     }
+  }
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+
+  .diceBgIcon {
+    font-size: 2.15rem;
+  }
+
+  .cleanSelect {
+    font-size: 0.95rem;
+    line-height: 40px !important;
+  }
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+
+  .diceBgIcon {
+    font-size: 1.75rem;
+  }
+
+  .cleanSelect {
+    font-size: 0.78rem;
+    line-height: 32px !important;
   }
 }

@@ -1,8 +1,8 @@
 {
   "id": "ordemparanormal-v2",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "title": "Ordem Paranormal II",
-  "description": "Sistema para Ordem Paranormal II",
+  "description": "Sistema não oficial para Ordem Paranormal II (regras do Playtest Gamma v1.0) com automações de combate e rolagens.",
   "license": "LICENSE.txt",
   "authors": [
     {
@@ -20,6 +20,7 @@
   ],
   "esmodules": ["dist/system.mjs"],
   "styles": ["dist/style.css"],
+  "socket": true,
   "packs": [
     {
       "name": "habilidades",
@@ -36,21 +37,33 @@
       "system": "ordemparanormal-v2"
     },
     {
-      "name":"tabelas-rolagem",
-      "label":"Tabelas de Rolagem",
-      "path":"packs/tabelas-rolagem",
-      "type":"RollTable",
-      "system":"ordemparanormal-v2"
+      "name": "equipamentos",
+      "label": "Equipamentos e Armas",
+      "path": "packs/equipamentos",
+      "type": "Item",
+      "system": "ordemparanormal-v2"
+    },
+    {
+      "name": "tabelas-rolagem",
+      "label": "Tabelas de Rolagem",
+      "path": "packs/tabelas-rolagem",
+      "type": "RollTable",
+      "system": "ordemparanormal-v2"
     }
   ],
   "documentTypes": {
     "Actor": {
-      "character": {}
+      "character": {},
+      "ameaca": {}
     },
     "Item": {
       "habilidade": {},
       "perfil": {},
-      "ocupacao": {}
+      "vocacao": {},
+      "ocupacao": {},
+      "arma": {},
+      "protecao": {},
+      "equipamento": {}
     },
     "JournalEntryPage": {
       "poi": {}
