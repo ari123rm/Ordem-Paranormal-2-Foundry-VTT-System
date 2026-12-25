@@ -1,0 +1,37 @@
+{
+  "name": "Máscara Espelhada",
+  "type": "equipamento",
+  "_id": "op2eqMascEsp0001",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "description": "<p>Máscara refletora eficaz contra entidades cujo poder depende de encarar suas vítimas nos olhos. Usada para interromper uma dessas ações, pode deixar o alvo <strong>paralisado</strong> por 1 rodada.</p>",
+    "categoria": "ferramenta",
+    "preco": 2,
+    "espacos": 0.5,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "paralisado",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000014,
+  "_key": "!items!op2eqMascEsp0001"
+}

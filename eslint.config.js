@@ -5,7 +5,7 @@ import prettier from "eslint-config-prettier";
 import globals from "globals";
 
 export default tseslint.config(
-  { ignores: ["dist/**", "node_modules/**"] },
+  { ignores: ["dist/**", "node_modules/**", ".tmp_packs/**", ".github/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -21,6 +21,12 @@ export default tseslint.config(
     },
     settings: {
       react: { version: "18.3" }
+    }
+  },
+  {
+    files: ["*.mjs", "*.js"],
+    languageOptions: {
+      globals: { ...globals.node }
     }
   },
   prettier

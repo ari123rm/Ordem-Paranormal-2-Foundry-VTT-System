@@ -1,19 +1,46 @@
-:root, .op2-theme-dark {
-  --op2-bg-main: #0a0a0a;
-  --op2-bg-sec: #111;
-  --op2-bg-card: rgba(0, 0, 0, 0.4);
-  --op2-border: #333;
-  --op2-text-main: #e0e0e0;
-  --op2-text-sec: #888;
-  --op2-shadow: rgba(0, 0, 0, 0.8);
+:root,
+.op2-theme-dark {
+  --op2-font-display: 'Special Elite', 'Courier New', monospace;
+  --op2-font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --op2-bg-main: #0e0e10;
+  --op2-bg-sec: #18181b;
+  --op2-bg-card: rgba(255, 255, 255, 0.03);
+  --op2-surface-1: #151517;
+  --op2-surface-2: #1e1e22;
+  --op2-hover-bg: rgba(255, 255, 255, 0.07);
+  --op2-border: #34343a;
+  --op2-border-subtle: rgba(255, 255, 255, 0.09);
+  --op2-text-main: #ececef;
+  --op2-text-sec: #9e9ea7;
+  --op2-shadow: rgba(0, 0, 0, 0.7);
+  --op2-warn: #ffc107;
+  --op2-danger: #ff6e6e;
+  --op2-success: #66bb6a;
+  --op2-purple: #ce93d8;
+  --op2-radius: 8px;
+  --op2-radius-sm: 6px;
 }
 
 .op2-theme-light {
-  --op2-bg-main: #f5f5f5;
-  --op2-bg-sec: #e6e6e6;
-  --op2-bg-card: rgba(0, 0, 0, 0.05);
-  --op2-border: #ccc;
-  --op2-text-main: #1a1a1a;
-  --op2-text-sec: #555;
-  --op2-shadow: rgba(0, 0, 0, 0.1);
+  --op2-font-display: 'Special Elite', 'Courier New', monospace;
+  --op2-font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --op2-bg-main: #f6f6f3;
+  --op2-bg-sec: #e9e9e4;
+  --op2-bg-card: rgba(0, 0, 0, 0.035);
+  --op2-surface-1: #ffffff;
+  --op2-surface-2: #efefe9;
+  --op2-hover-bg: rgba(0, 0, 0, 0.06);
+  --op2-border: #c2c2ba;
+  --op2-border-subtle: rgba(0, 0, 0, 0.12);
+  --op2-text-main: #18181b;
+  --op2-text-sec: #52525b;
+  --op2-shadow: rgba(0, 0, 0, 0.14);
+  --op2-warn: #9a6700;
+  --op2-danger: #b71c1c;
+  --op2-success: #1b5e20;
+  --op2-purple: #6a1b9a;
+  --op2-radius: 8px;
+  --op2-radius-sm: 6px;
 }

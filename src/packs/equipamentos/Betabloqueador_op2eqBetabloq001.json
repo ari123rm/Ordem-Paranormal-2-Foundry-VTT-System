@@ -1,0 +1,37 @@
+{
+  "name": "Betabloqueador",
+  "type": "equipamento",
+  "_id": "op2eqBetabloq001",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "description": "<p>Medicamento que reduz sintomas físicos do pânico e ajuda a conter dano emocional.</p>",
+    "categoria": "medicamento",
+    "preco": 1,
+    "espacos": 0.5,
+    "quantidade": 1,
+    "uses": {
+      "value": 1,
+      "max": 1
+    },
+    "curaFormula": "1d6",
+    "curaRecurso": "pd",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000015,
+  "_key": "!items!op2eqBetabloq001"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Revólver",
+  "type": "arma",
+  "_id": "op2armaRevolver1",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "description": "<p>Arma de fogo simples de curto/longo alcance.</p>",
+    "treinamento": "simples",
+    "proposito": "distancia",
+    "empunhadura": "uma-mao",
+    "alcance": "longo",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "danoMod": 3,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["disparo", "fogo"],
+    "municao": { "value": 6, "max": 6, "tipo": "balas" },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 600000,
+  "_key": "!items!op2armaRevolver1"
+}

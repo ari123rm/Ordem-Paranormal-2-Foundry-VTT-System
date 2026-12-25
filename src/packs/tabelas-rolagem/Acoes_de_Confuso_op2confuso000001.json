@@ -1,0 +1,22 @@
+{
+  "name": "Ações de Confuso",
+  "_id": "op2confuso000001",
+  "img": "icons/svg/hazard.svg",
+  "description": "<p>Ações aleatórias para personagens sob a condição Confuso (Playtest Gamma v1.0, p. 62).</p>",
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 0,
+  "results": [
+    { "type": "text", "weight": 1, "range": [1, 1], "_id": "confRes000000001", "name": "Murmurar", "img": "icons/svg/daze.svg", "description": "<p>Fica parado murmurando palavras desconexas.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000001" },
+    { "type": "text", "weight": 1, "range": [2, 2], "_id": "confRes000000002", "name": "Ajudar Inimigo", "img": "icons/svg/hazard.svg", "description": "<p>Gasta a ação ajudando um inimigo (ou atrapalhando um aliado).</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000002" },
+    { "type": "text", "weight": 1, "range": [3, 3], "_id": "confRes000000003", "name": "Derrubar Item", "img": "icons/svg/item-bag.svg", "description": "<p>Derruba um objeto empunhado, vestido ou carregado.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000003" },
+    { "type": "text", "weight": 1, "range": [4, 4], "_id": "confRes000000004", "name": "Mover Aleatório", "img": "icons/svg/direction.svg", "description": "<p>Movimenta-se em uma direção aleatória.</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000004" },
+    { "type": "text", "weight": 1, "range": [5, 5], "_id": "confRes000000005", "name": "Ataque Aleatório", "img": "icons/svg/sword.svg", "description": "<p>Ataca um ser próximo aleatório (ou a si mesmo se sozinho).</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000005" },
+    { "type": "text", "weight": 1, "range": [6, 6], "_id": "confRes000000006", "name": "Recuperar Lucidez", "img": "icons/svg/sun.svg", "description": "<p>A condição termina e pode agir normalmente!</p>", "drawn": false, "flags": {}, "_key": "!tables.results!op2confuso000001.confRes000000006" }
+  ],
+  "_key": "!tables!op2confuso000001"
+}

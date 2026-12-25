@@ -1,7 +1,14 @@
 import React from "react";
 import styles from "./PoiHeader.module.scss";
 
-export const PoiHeader = ({ page, system, isEditable, updateField }: any) => {
+interface PoiHeaderProps {
+  page: JournalEntryPage.Implementation;
+  system: { subtitle?: string };
+  isEditable: boolean;
+  updateField: (path: string, value: unknown) => Promise<unknown>;
+}
+
+export const PoiHeader: React.FC<PoiHeaderProps> = ({ page, system, isEditable, updateField }) => {
   return (
     <header className={styles.poiHeader}>
       <i className="fas fa-search"></i>

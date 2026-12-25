@@ -1,83 +1,130 @@
 import React from "react";
 import styles from "./SkillsGrid.module.scss";
-import { DiceSelect, rollDice, getDiceIcon } from "./DiceHelpers";
+import { APTIDAO_VARIANTES, SKILLS, type AttributeKey } from "../../../rules/constants";
+import { DiceSelect, getDiceIcon, rollDice } from "./DiceHelpers";
+import type { CharacterSystemData, Op2ActorLike } from "../../../types/models";
 
-const PERICIAS_LISTA = [
-  { key: "acrobacia", nome: "Acrobacia" }, { key: "aptidao", nome: "Aptidão", hasSub: true },
-  { key: "atletismo", nome: "Atletismo" }, { key: "crime", nome: "Crime" },
-  { key: "disciplina", nome: "Disciplina" }, { key: "enganacao", nome: "Enganação" },
-  { key: "furtividade", nome: "Furtividade" }, { key: "intimidar", nome: "Intimidar" },
-  { key: "intuicao", nome: "Intuição" }, { key: "luta", nome: "Luta" },
-  { key: "maquinas", nome: "Máquinas" }, { key: "medicina", nome: "Medicina" },
-  { key: "ocultismo", nome: "Ocultismo" }, { key: "percepcao", nome: "Percepção" },
-  { key: "persuasao", nome: "Persuasão" }, { key: "pesquisar", nome: "Pesquisar" },
-  { key: "pontaria", nome: "Pontaria" }, { key: "sobrevivencia", nome: "Sobrevivência" },
-  { key: "tecnologia", nome: "Tecnologia" }, { key: "vigor", nome: "Vigor" }
-] as const;
+interface SkillsGridProps {
+  system: CharacterSystemData;
+  updateField: (path: string, value: unknown) => Promise<unknown>;
+  actor: Op2ActorLike;
+  isEditMode: boolean;
+}
 
-const APTIDAO_VARIANTES = [
-  "-","ARTES", "ATUALIDADES", "BUROCRACIA", "EXATAS", "HUMANAS", "TÁTICA"
-];
+const ATTR_SHORT: Record<AttributeKey, string> = {
+  fisico: "FÍS",
+  mente: "MEN",
+  emocao: "EMO"
+};
 
-export const SkillsGrid = ({ system, updateField, actor }: any) => {
+export const SkillsGrid: React.FC<SkillsGridProps> = ({
+  system,
+  updateField,
+  actor,
+  isEditMode
+}) => {
+  const getAttrDie = (key: AttributeKey) =>
+    actor.op2Derived?.effectiveAttrs?.[key] ?? system.atributos[key] ?? 6;
+
   return (
-    <div className={styles.skillsSection}>
-      <div className={styles.themeBadge}>PERÍCIAS</div>
+    <section className={styles.skillsSection} aria-label="Perícias">
+      <h3 className={styles.sectionHeading}>Perícias</h3>
       <div className={styles.skillsGrid}>
-        {PERICIAS_LISTA.map((p) => {
+        {SKILLS.map((p) => {
           const skillData = system.pericias[p.key];
-          const attrValue = system.atributos[skillData.base];
-          const subName = p.hasSub ? (skillData.sub || "ARTES") : "";
-          const rollLabel = p.hasSub ? `APTIDÃO (${subName})` : p.nome;
+          const baseKey = (skillData?.base as AttributeKey) ?? p.defaultBase;
+          const subName = p.hasSub ? skillData?.sub || "-" : "";
+          const matchedSub = p.hasSub
+            ? APTIDAO_VARIANTES.find(
+                (v) => v.toLocaleLowerCase("pt-BR") === subName.toLocaleLowerCase("pt-BR")
+              ) ?? (subName && subName !== "-" ? subName : "-")
+            : "-";
+          const rollLabel = p.hasSub ? `Aptidão (${subName})` : p.label;
+          const skillVal = skillData?.value ?? 4;
+
+          if (!isEditMode) {
+            return (
+              <button
+                key={p.key}
+                type="button"
+                className={styles.skillCardBtn}
+                onClick={() => void rollDice(actor, rollLabel, baseKey, skillVal, p.key)}
+                title={`Rolar ${rollLabel} (d${skillVal} + ${ATTR_SHORT[baseKey]} d${getAttrDie(baseKey)})`}
+              >
+                <div className={styles.skillInfo}>
+                  <span className={styles.skillLabelText}>{p.label}</span>
+                  {p.hasSub && subName && subName !== "-" && (
+                    <span className={styles.subRead}>{subName}</span>
+                  )}
+                </div>
+                <div className={styles.skillControls}>
+                  <span className={styles.staticDieSm} aria-hidden="true">
+                    <i className={`fas ${getDiceIcon(skillVal)}`}></i>
+                    <strong>{skillVal}</strong>
+                  </span>
+                  <span className={styles.basePillRead}>
+                    {ATTR_SHORT[baseKey]} d{getAttrDie(baseKey)}
+                  </span>
+                </div>
+              </button>
+            );
+          }
 
           return (
             <div key={p.key} className={styles.skillRow}>
-              
-              {/* Linha superior: Se for Aptidão, junta o título e o select lado a lado */}
-              {p.hasSub ? (
-                <div className={styles.aptidaoInlineHeader}>
-                  <span className={styles.rollableName} onClick={() => rollDice(actor, rollLabel, skillData.base, skillData.value)}>
-                    APTIDÃO
-                  </span>
-                  <select 
-                    className={styles.subSelectInline} 
-                    value={skillData.sub || "ARTES"} 
-                    onChange={(e) => updateField(`pericias.${p.key}.sub`, e.target.value)}
+              <div className={styles.skillInfo}>
+                <button
+                  type="button"
+                  className={styles.rollableName}
+                  onClick={() => void rollDice(actor, rollLabel, baseKey, skillVal, p.key)}
+                  title={`Rolar ${rollLabel} (d${skillVal} + ${ATTR_SHORT[baseKey]} d${getAttrDie(baseKey)})`}
+                >
+                  {p.label}
+                </button>
+                {p.hasSub && (
+                  <select
+                    className={styles.subSelect}
+                    aria-label="Especialidade de Aptidão"
+                    value={matchedSub}
+                    onChange={(e) => void updateField(`pericias.${p.key}.sub`, e.target.value)}
                   >
+                    {p.hasSub &&
+                      !(APTIDAO_VARIANTES as readonly string[]).includes(matchedSub) && (
+                        <option value={matchedSub}>{matchedSub}</option>
+                      )}
                     {APTIDAO_VARIANTES.map((v) => (
-                      <option key={v} value={v}>({v})</option>
+                      <option key={v} value={v}>
+                        {v === "-" ? "Tipo…" : v}
+                      </option>
                     ))}
                   </select>
-                </div>
-              ) : (
-                <span className={styles.rollableName} onClick={() => rollDice(actor, p.nome, skillData.base, skillData.value)}>
-                  {p.nome.toUpperCase()}
-                </span>
-              )}
+                )}
+              </div>
 
-              {/* Controles de Dados e Atributo */}
-              <div className={styles.skillControlsHorizontal}>
-                <DiceSelect value={skillData.value} onChange={(val: number) => updateField(`pericias.${p.key}.value`, val)} />
-                
-                <div className={styles.baseSelectorWrapper}>
-                  <span className={styles.plusSign}>+</span>
-                  
-                  <div className={styles.dimmedDice}>
-                    <i className={`fas ${getDiceIcon(Number(attrValue))} ${styles.diceBgIcon}`}></i>
-                    <span className={styles.staticDiceValue}>{attrValue}</span>
-                  </div>
+              <div className={styles.skillControls}>
+                <DiceSelect
+                  size="sm"
+                  value={skillVal}
+                  ariaLabel={`Dado de ${p.label}`}
+                  onChange={(val) => void updateField(`pericias.${p.key}.value`, val)}
+                />
 
-                  <select className={styles.baseSelect} value={skillData.base} onChange={(e) => updateField(`pericias.${p.key}.base`, e.target.value)}>
-                    <option value="fisico">FÍS</option>
-                    <option value="mente">MEN</option>
-                    <option value="emocao">EMO</option>
-                  </select>
-                </div>
+                <select
+                  className={styles.baseSelect}
+                  aria-label={`Atributo base de ${p.label}`}
+                  value={baseKey}
+                  onChange={(e) => void updateField(`pericias.${p.key}.base`, e.target.value)}
+                  title="Alterar atributo base"
+                >
+                  <option value="fisico">FÍS d{getAttrDie("fisico")}</option>
+                  <option value="mente">MEN d{getAttrDie("mente")}</option>
+                  <option value="emocao">EMO d{getAttrDie("emocao")}</option>
+                </select>
               </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };

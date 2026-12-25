@@ -1,0 +1,50 @@
+{
+  "name": "Cobertura Improvisada",
+  "type": "habilidade",
+  "_id": "op2habCobImpr001",
+  "img": "icons/svg/castle.svg",
+  "system": {
+    "description": "<p>Você usa o cenário ao redor para se proteger rapidamente, recebendo <strong>Cobertura Leve</strong> (+3 na DT para atingi-lo).</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "Pessoal",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "atributoChave": "emocao",
+    "testeResistencia": {
+      "ativo": false,
+      "pericia": "disciplina",
+      "efeito": "evita"
+    },
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "cobertura-leve",
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [
+      {
+        "amount": 1,
+        "type": "PD"
+      }
+    ],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900007,
+  "_key": "!items!op2habCobImpr001"
+}

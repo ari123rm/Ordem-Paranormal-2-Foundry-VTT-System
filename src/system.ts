@@ -1,72 +1,84 @@
 import { CharacterData } from "./data/character-data";
-import { HabilidadeData, PerfilData, OcupacaoData } from "./data/item-data";
-import { PoiPageData } from "./data/journal-poi-data"; // <-- Faltou importar
+import { AmeacaData } from "./data/ameaca-data";
+import {
+  ArmaData,
+  EquipamentoData,
+  HabilidadeData,
+  OcupacaoData,
+  PerfilData,
+  ProtecaoData,
+  VocacaoData
+} from "./data/item-data";
+import { PoiPageData } from "./data/journal-poi-data";
 import { injectStyles } from "./injectStyles";
+import { SYSTEM_ID } from "./rules/constants";
 import { registerSystemSettings } from "./settings";
+import { initSockets } from "./integrations/socket";
+import { registerModuleCompat, registerTrackableAttributes } from "./integrations/module-compat";
+import {
+  registerConditionHooks,
+  registerStatusEffects
+} from "./automation/condition-service";
+import { registerDamageSocketHandlers } from "./automation/damage-service";
+import { registerCanvasSocketHandlers } from "./automation/canvas-service";
+import { registerProfileHooks } from "./automation/profile-service";
+import { registerChatHooks } from "./automation/chat-actions";
+import { registerCombatPhaseHooks } from "./combat/combat-phases";
 import { CharacterSheet } from "./sheets/character-sheet";
+import { AmeacaSheet } from "./sheets/ameaca-sheet";
 import { ItemSheet } from "./sheets/item-sheet";
-import { PoiJournalSheet } from "./sheets/poi-journal-sheet"; // <-- Faltou importar
+import { PoiJournalSheet } from "./sheets/poi-journal-sheet";
 
 Hooks.once("init", () => {
   registerSystemSettings();
   injectStyles();
-  CONFIG.Actor.dataModels.character = CharacterData;
-  CONFIG.JournalEntryPage.dataModels.poi = PoiPageData; // <-- Faltou registrar
+  registerStatusEffects();
+  registerTrackableAttributes();
 
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(
-    Actor,
-    "fvtt-ts-react-boilerplate",
-    CharacterSheet,
-    { types: ["character"], makeDefault: true }
-  );
+  // DataModels
+  CONFIG.Actor.dataModels.character = CharacterData;
+  CONFIG.Actor.dataModels.ameaca = AmeacaData;
 
   CONFIG.Item.dataModels.habilidade = HabilidadeData;
   CONFIG.Item.dataModels.perfil = PerfilData;
+  CONFIG.Item.dataModels.vocacao = VocacaoData;
   CONFIG.Item.dataModels.ocupacao = OcupacaoData;
-  
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "fvtt-ts-react-boilerplate", ItemSheet, { 
-    types: ["habilidade", "perfil", "ocupacao"], 
-    makeDefault: true 
+  CONFIG.Item.dataModels.arma = ArmaData;
+  CONFIG.Item.dataModels.protecao = ProtecaoData;
+  CONFIG.Item.dataModels.equipamento = EquipamentoData;
+
+  CONFIG.JournalEntryPage.dataModels.poi = PoiPageData;
+
+  // Document Sheets
+  const docSheetConfig = foundry.applications.apps.DocumentSheetConfig;
+  docSheetConfig.registerSheet(Actor, SYSTEM_ID, CharacterSheet, {
+    types: ["character"],
+    makeDefault: true
+  });
+  docSheetConfig.registerSheet(Actor, SYSTEM_ID, AmeacaSheet, {
+    types: ["ameaca"],
+    makeDefault: true
+  });
+  docSheetConfig.registerSheet(Item, SYSTEM_ID, ItemSheet, {
+    types: ["habilidade", "perfil", "vocacao", "ocupacao", "arma", "protecao", "equipamento"],
+    makeDefault: true
+  });
+  docSheetConfig.registerSheet(JournalEntryPage, SYSTEM_ID, PoiJournalSheet, {
+    types: ["poi"],
+    makeDefault: true
   });
 
-  // <-- Faltou registrar a Ficha do Diário
-
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(
-    JournalEntryPage,
-    "fvtt-ts-react-boilerplate",
-    PoiJournalSheet,
-    { types: ["poi"], makeDefault: true }
-  );
+  // Register Hooks & Handlers
+  registerConditionHooks();
+  registerDamageSocketHandlers();
+  registerCanvasSocketHandlers();
+  registerProfileHooks();
+  registerChatHooks();
+  registerCombatPhaseHooks();
 });
-Hooks.on("renderChatMessage", (message: any, html: any) => {
-  // Leitura segura do nosso tema
-  let themeMode = "dark";
-  try {
-    themeMode = game.settings.get("ordemparanormal-v2", "themeMode") as string;
-  } catch (e) {
-    themeMode = "dark";
-  }
 
-  html.addClass(`op2-theme-${themeMode}`);
-
-  const actorColor = message.actor?.system?.themeColor;
-  const userColor = message.author?.color?.css || message.author?.color; 
-  const themeColor = actorColor || userColor || "#c52222";
-  html.get(0).style.setProperty("--op2-theme", themeColor);
-
-  const isCustomCard = html.find(".op2-chat-card, .op2-item-card").length > 0;
-  
-  if (isCustomCard) {
-    html.css("border", `2px solid ${themeColor}`);
-    html.css("border-radius", "6px");
-    html.css("overflow", "hidden");
-    
-    const formulaEl = html.find(".dice-formula");
-    if (formulaEl.length > 0) {
-      const originalText = formulaEl.text();
-      formulaEl.text(originalText.replace(/\[.*?\]/g, ''));
-    }
-  } else {
-    html.addClass("op2-default-message");
-  }
+Hooks.once("ready", () => {
+  initSockets();
+  registerModuleCompat();
+  console.log("[OP2] Ordem Paranormal II (Playtest Gamma v1.0) inicializado com sucesso!");
 });

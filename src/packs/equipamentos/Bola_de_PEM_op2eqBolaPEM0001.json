@@ -1,0 +1,37 @@
+{
+  "name": "Bola de PEM",
+  "type": "equipamento",
+  "_id": "op2eqBolaPEM0001",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "description": "<p>Dispositivo de pulso eletromagnético que desabilita equipamentos eletrônicos e pode <strong>atordoar</strong> alvos tecnológicos (ineficaz contra entidades puramente folclóricas como Krampus).</p>",
+    "categoria": "ferramenta",
+    "preco": 3,
+    "espacos": 0.5,
+    "quantidade": 1,
+    "uses": {
+      "value": 1,
+      "max": 1
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "atordoado",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000012,
+  "_key": "!items!op2eqBolaPEM0001"
+}

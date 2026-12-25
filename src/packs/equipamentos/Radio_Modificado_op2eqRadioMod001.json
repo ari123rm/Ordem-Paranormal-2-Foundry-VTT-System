@@ -1,0 +1,37 @@
+{
+  "name": "Rádio Modificado",
+  "type": "equipamento",
+  "_id": "op2eqRadioMod001",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "description": "<p>Rádio ajustado para captar frequências incomuns, interferências paranormais e manter comunicação de campo em áreas isoladas.</p>",
+    "categoria": "ferramenta",
+    "preco": 1,
+    "espacos": 0.5,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000009,
+  "_key": "!items!op2eqRadioMod001"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Presença Aterradora",
+  "type": "habilidade",
+  "_id": "op2habPresAt0001",
+  "img": "icons/svg/terror.svg",
+  "system": {
+    "description": "<p>Uma ameaça paranormal irradia uma aura de pavor absoluto. Seres que possam vê-la sofrem dano emocional e precisam passar em um teste de <strong>Disciplina</strong> para reduzir o dano à metade e evitar receber <strong>Pavor</strong>. Seres com <strong>NEX</strong> igual ou superior ao limite indicado são imunes.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "longo",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "alvoTipo": "alvo",
+    "alvoTexto": "Seres que possam vê-la",
+    "duracaoTipo": "instantaneo",
+    "duracaoValor": 1,
+    "sustentadoCustoValor": 1,
+    "sustentadoCustoTipo": "PD",
+    "atributoChave": "emocao",
+    "testeResistencia": {
+      "ativo": true,
+      "pericia": "disciplina",
+      "efeito": "metade",
+      "dtFixa": 13,
+      "nexImune": 45
+    },
+    "tabelaRolagem": "",
+    "danoFormula": "2d8",
+    "danoTipo": "emocional",
+    "danoElemento": "medo",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "",
+    "aplicaCondicoes": [],
+    "aplicaPavor": true,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "atividades": []
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900010,
+  "_key": "!items!op2habPresAt0001"
+}

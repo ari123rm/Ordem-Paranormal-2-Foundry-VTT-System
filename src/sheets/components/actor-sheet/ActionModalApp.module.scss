@@ -1,0 +1,229 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  background: var(--op2-bg-main);
+  color: var(--op2-text-main);
+  font-family: var(--op2-font-ui, 'Segoe UI', system-ui, sans-serif);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--op2-border-subtle);
+}
+
+.iconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--theme-color) 16%, var(--op2-surface-2));
+  border: 1px solid color-mix(in srgb, var(--theme-color) 45%, transparent);
+  color: var(--theme-color);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    border: none;
+    font-family: var(--op2-font-ui, sans-serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--op2-text-main);
+    line-height: 1.15;
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.categoryPill,
+.summaryPill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.categoryPill {
+  background: color-mix(in srgb, var(--theme-color) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-color) 45%, transparent);
+  color: var(--theme-color);
+}
+
+.summaryPill {
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  color: var(--op2-text-sec);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--op2-text-main);
+}
+
+.targetBox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  font-size: 0.8rem;
+  color: var(--op2-text-sec);
+
+  i {
+    color: var(--theme-color);
+  }
+
+  strong {
+    color: var(--op2-text-main);
+  }
+}
+
+.effectPreview,
+.hideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  background: var(--op2-surface-1);
+  border: 1px solid var(--op2-border-subtle);
+  border-left: 3px solid var(--theme-color);
+}
+
+.effectLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--op2-text-sec);
+}
+
+.effectRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.condIcon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--op2-border-subtle);
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: var(--op2-surface-2);
+}
+
+.condText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 0.84rem;
+    color: var(--op2-text-main);
+  }
+
+  span {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--op2-text-sec);
+  }
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: var(--op2-text-sec);
+  font-style: italic;
+}
+
+.hideDiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hidePill {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 3px 8px !important;
+  border-radius: 999px;
+  border: 1px solid var(--op2-border);
+  background: var(--op2-surface-2);
+  color: var(--op2-text-main);
+  font-size: 0.78rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--op2-danger);
+    color: var(--op2-danger);
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--op2-border-subtle);
+}
+
+.cancelBtn,
+.execBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.cancelBtn {
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border);
+  color: var(--op2-text-main);
+
+  &:hover {
+    background: var(--op2-hover-bg);
+  }
+}
+
+.execBtn {
+  background: var(--theme-color);
+  border: 1px solid var(--theme-color);
+  color: #ffffff;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}

@@ -2,7 +2,7 @@ import { extractPack } from "@foundryvtt/foundryvtt-cli";
 import fs from "fs";
 import path from "path";
 
-const packs = ["habilidades", "perfis","tabelas-rolagem"];
+const packs = ["habilidades", "perfis", "equipamentos", "tabelas-rolagem"];
 
 async function run() {
   console.log("📦 Iniciando extração dos compêndios (LevelDB -> JSON)...");
@@ -19,7 +19,7 @@ async function run() {
     
     try {
       await extractPack(inPath, outPath);
-    } catch (e) {
+    } catch {
       console.log("\n=======================================================");
       console.log("🛑 MUNDO DO FOUNDRY ABERTO!");
       console.log("O Windows bloqueou a leitura do banco de dados (LevelDB).");

@@ -1,0 +1,37 @@
+{
+  "name": "Leitor Infravermelho",
+  "type": "equipamento",
+  "_id": "op2eqLeitorIR001",
+  "img": "icons/svg/radiation.svg",
+  "system": {
+    "description": "<p>Visor portátil que detecta assinaturas térmicas através de escuridão, fumaça e obstáculos leves.</p>",
+    "categoria": "ferramenta",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000006,
+  "_key": "!items!op2eqLeitorIR001"
+}

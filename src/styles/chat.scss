@@ -1,179 +1,923 @@
-/* src/styles/chat.scss */
-/* src/styles/chat.scss */
+/* src/styles/chat.scss — Redesign estilo D&D 5e v4 (compacto, visual, colapsável) */
 
 /* MENSAGENS PADRÃO (OOC, Falas, Tabelas) */
 .chat-message.op2-default-message {
   background: var(--op2-bg-main) !important;
   border: 1px solid var(--op2-border) !important;
-  border-left: 4px solid var(--op2-theme) !important;
-  box-shadow: 0 0 10px var(--op2-shadow) !important;
+  border-left: 3px solid var(--op2-theme) !important;
+  box-shadow: none !important;
   color: var(--op2-text-main) !important;
-  border-radius: 6px;
-  font-family: 'Courier New', Courier, monospace !important;
+  border-radius: 5px;
+  font-family: var(--op2-font-ui, 'Segoe UI', system-ui, sans-serif) !important;
   padding: 0 !important;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 
   .message-header {
     background: var(--op2-bg-card) !important;
-    border-bottom: 1px dashed var(--op2-border) !important;
+    border-bottom: 1px solid var(--op2-border-subtle, var(--op2-border)) !important;
     color: var(--op2-text-sec) !important;
-    padding: 6px 10px !important;
+    padding: 3px 7px !important;
+    font-size: 0.7rem !important;
     margin: 0 !important;
-    
-    .message-sender { 
-      color: var(--op2-theme) !important; 
-      font-family: 'Special Elite', monospace !important;
-      font-weight: bold; 
-      letter-spacing: 1px;
+
+    .message-sender {
+      color: var(--op2-theme) !important;
+      font-weight: 700;
     }
   }
 
   .message-content {
-    padding: 10px 12px !important;
-    font-size: 1.05rem;
-    line-height: 1.4;
+    padding: 5px 8px !important;
+    font-size: 0.76rem;
+    line-height: 1.32;
   }
 }
 
-/* CARDS CUSTOMIZADOS (Remove padding nativo para os cards preencherem o espaço) */
-.chat-message:has(.op2-chat-card), .chat-message:has(.op2-item-card) {
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-
-  .message-header { padding: 8px 10px !important; }
-  .message-content { padding: 0 !important; }
-}
-
-/* Restante do seu código .dice-roll e .dice-tooltip continua aqui para baixo... */
-
+/* MOLDURA DAS MENSAGENS DE CARD OP2 */
+.chat-message:has(.op2-card),
 .chat-message:has(.op2-chat-card),
 .chat-message:has(.op2-item-card) {
   background: var(--op2-bg-main) !important;
   background-image: none !important;
-  border: none !important; 
+  border: 1px solid var(--op2-border) !important;
+  border-left: 3px solid var(--op2-theme, #c52222) !important;
   padding: 0 !important;
-  box-shadow: 0 0 10px rgba(0,0,0,0.8) !important;
+  margin-bottom: 5px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
   border-radius: 6px;
   overflow: hidden;
 
-  /* Cabeçalho nativo do Foundry */
   .message-header {
-    background: rgba(0, 0, 0, 0.4);
-    border-bottom: 1px solid var(--op2-border) !important;
+    background: var(--op2-surface-1, var(--op2-bg-card)) !important;
+    border-bottom: 1px solid var(--op2-border-subtle, var(--op2-border)) !important;
     color: var(--op2-text-sec) !important;
-    padding: 8px 10px !important;
+    padding: 3px 7px !important;
     margin: 0 !important;
+    font-size: 0.68rem !important;
+    line-height: 1.2 !important;
   }
-  .message-sender { color: var(--op2-text-main) !important; font-weight: bold; }
-  .message-metadata { color: var(--op2-text-sec) !important; }
+
+  .message-sender {
+    color: var(--op2-text-main) !important;
+    font-weight: 700;
+  }
+
+  .message-metadata {
+    color: var(--op2-text-sec) !important;
+    font-size: 0.65rem !important;
+  }
 
   .message-content {
     padding: 0 !important;
   }
 
-  /* BARRA DA FÓRMULA CLICÁVEL */
-  /* BARRA DA FÓRMULA CLICÁVEL */
   .dice-roll {
     margin: 0 !important;
-    .dice-total { display: none !important; }
-    
+
+    .dice-total {
+      display: none !important;
+    }
+
     .dice-formula {
       background: var(--op2-bg-sec) !important;
       border: none !important;
-      border-top: 1px solid var(--op2-border) !important;
-      color: var(--op2-text-main) !important;
-      font-family: 'Courier New', Courier, monospace !important;
-      font-size: 1.1rem !important;
-      font-weight: bold !important;
+      border-top: 1px solid var(--op2-border-subtle, var(--op2-border)) !important;
+      color: var(--op2-text-sec) !important;
+      font-family: var(--op2-font-ui, 'Segoe UI', system-ui, sans-serif) !important;
+      font-size: 0.66rem !important;
+      font-weight: 600 !important;
       box-shadow: none !important;
       margin: 0 !important;
-      padding: 10px !important;
+      padding: 2px 6px !important;
       border-radius: 0 !important;
+      line-height: 1.3 !important;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      
+
       &:hover {
-        background: var(--op2-bg-card) !important;
         color: var(--op2-text-main) !important;
+        background: var(--op2-surface-2, var(--op2-bg-card)) !important;
       }
     }
-    
-    /* CAIXA EXPANSÍVEL DOS DADOS (Tooltip) */
+
     .dice-tooltip {
       background: var(--op2-bg-main) !important;
       border: none !important;
-      border-top: 1px solid var(--op2-border) !important;
-      padding: 12px 14px !important;
+      border-top: 1px solid var(--op2-border-subtle, var(--op2-border)) !important;
+      padding: 5px 7px !important;
       margin: 0 !important;
       border-radius: 0 !important;
-      
-      .dice {
-        margin-bottom: 10px;
-        &:last-child { margin-bottom: 0; }
+      font-size: 0.7rem !important;
+
+      .dice-rolls {
+        display: none !important;
       }
-      .dice-rolls { display: none !important; }
-      
+
       .part-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: nowrap !important;
         border-bottom: 1px dashed var(--op2-border) !important;
-        padding-bottom: 8px !important;
-        margin: 0 !important;
-        gap: 12px;
-        
+        padding-bottom: 3px !important;
+        gap: 6px;
+
         .part-formula {
           color: var(--op2-text-sec) !important;
-          font-family: 'Courier New', Courier, monospace !important;
-          font-weight: bold;
-          font-size: 1.1rem !important;
-          white-space: nowrap;
+          font-weight: 700;
         }
         .part-flavor {
           color: var(--op2-theme, #c52222) !important;
-          font-family: 'Special Elite', monospace !important;
-          font-size: 0.85rem !important;
+          font-size: 0.65rem !important;
           text-transform: uppercase;
           flex: 1;
           text-align: right;
-          padding-right: 8px;
-          white-space: nowrap;
         }
         .part-total {
           background: var(--op2-bg-card) !important;
           border: 1px solid var(--op2-border) !important;
           color: var(--op2-text-main) !important;
-          font-family: 'Courier New', Courier, monospace !important;
-          font-size: 1.2rem !important;
-          padding: 2px 10px !important;
-          border-radius: 4px;
-          font-weight: bold;
-          min-width: 32px;
-          text-align: center;
+          padding: 0 5px !important;
+          border-radius: 3px;
+          font-weight: 700;
         }
       }
-      /* (Mantenha a regra .dice:has(.roll.max) daqui para baixo) */
 
-      /* =========================================
-         MAGIA: LÊ O DADO OCULTO E PINTA A CAIXA
-      ============================================ */
       .dice:has(.roll.max) .part-total {
-        color: #4caf50 !important; 
-        border-color: #4caf50 !important;
-        background-color: var(--op2-bg-sec) !important;
-        box-shadow: 0 0 5px rgba(76, 175, 80, 0.3) !important;
+        color: #66bb6a !important;
+        border-color: #66bb6a !important;
       }
-
       .dice:has(.roll.min) .part-total {
-        color: #f44336 !important; 
-        border-color: #f44336 !important;
-        background-color: var(--op2-bg-sec) !important;
-        box-shadow: 0 0 5px rgba(244, 67, 54, 0.3) !important;
+        color: #ef5350 !important;
+        border-color: #ef5350 !important;
       }
     }
   }
 }
 
+/* ============================================================
+ * CARD D&D 5e v4 (.op2-card)
+ * ============================================================ */
+.op2-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--op2-bg-main);
+  color: var(--op2-text-main);
+  font-family: var(--op2-font-ui, 'Segoe UI', system-ui, sans-serif);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+/* Cabeçalho compacto (ícone 30x30 + título + badge) */
+.op2-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--op2-border-subtle, var(--op2-border));
+}
+
+.op2-card-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--op2-accent, var(--op2-theme, #c52222)) 65%, var(--op2-border));
+  background: var(--op2-surface-2, var(--op2-bg-sec));
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.op2-card-head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.op2-card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--op2-text-main);
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.op2-card-sub {
+  font-size: 0.64rem;
+  color: var(--op2-text-sec);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.op2-card-badge {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--op2-accent, var(--op2-theme, #c52222)) 18%, var(--op2-bg-sec));
+  border: 1px solid color-mix(in srgb, var(--op2-accent, var(--op2-theme, #c52222)) 45%, transparent);
+  color: var(--op2-text-main);
+  font-size: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Descrição colapsável (<details>) com chevron animado e transição suave */
+.op2-collapse {
+  border-radius: 4px;
+  background: var(--op2-surface-1, var(--op2-bg-sec));
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+
+  > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--op2-text-sec);
+    cursor: pointer;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      inline-size: 0.65em;
+      block-size: 0.65em;
+      flex-shrink: 0;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      rotate: -45deg;
+      transform: translate(-1px, -1px);
+    }
+
+    &:hover {
+      color: var(--op2-text-main);
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid var(--op2-border-subtle, var(--op2-border));
+    color: var(--op2-text-main);
+
+    &::before {
+      rotate: 45deg;
+      transform: translate(0, -1px);
+    }
+  }
+
+  &::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  &:not([open])::details-content {
+    block-size: 0;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+    overflow: visible;
+  }
+}
+
+.op2-collapse-body {
+  padding: 4px 6px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--op2-text-main);
+
+  p {
+    margin: 0 0 3px;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Linha horizontal de rolagem (.op2-roll-strip) */
+.op2-roll-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: var(--op2-surface-1, var(--op2-bg-sec));
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+
+  &.is-ok {
+    border-color: rgba(76, 175, 80, 0.45);
+  }
+  &.is-fail,
+  &.is-fumble {
+    border-color: rgba(239, 83, 80, 0.5);
+  }
+  &.is-crit {
+    border-color: rgba(255, 193, 7, 0.65);
+  }
+}
+
+.op2-roll-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--op2-bg-main);
+  border: 1px solid var(--op2-border);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--op2-text-main);
+  flex-shrink: 0;
+
+  &.is-ok {
+    color: #66bb6a;
+    border-color: rgba(76, 175, 80, 0.55);
+  }
+  &.is-fail,
+  &.is-fumble {
+    color: #ef5350;
+    border-color: rgba(239, 83, 80, 0.6);
+  }
+  &.is-crit {
+    color: #ffca28;
+    border-color: rgba(255, 193, 7, 0.7);
+  }
+}
+
+.op2-roll-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.op2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.op2-chip {
+  font-size: 0.61rem;
+  padding: 0 4px;
+  line-height: 1.35;
+  border-radius: 3px;
+  background: var(--op2-bg-main);
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+  color: var(--op2-text-sec);
+
+  b {
+    color: var(--op2-text-main);
+  }
+  &.is-bonus {
+    border-color: rgba(33, 150, 243, 0.55);
+  }
+  &.is-pavor {
+    border-color: rgba(171, 71, 188, 0.65);
+    color: #ce93d8;
+  }
+  &.is-pavor-conv {
+    border-color: #ce93d8;
+    background: rgba(156, 39, 176, 0.2);
+  }
+  &.is-cancelled {
+    text-decoration: line-through;
+    opacity: 0.45;
+    border-color: #ef5350;
+  }
+  &.is-discarded {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+  &.is-mod {
+    border-color: rgba(255, 152, 0, 0.55);
+  }
+}
+
+.op2-ra-line {
+  font-size: 0.61rem;
+  color: var(--op2-text-sec);
+
+  .is-ok {
+    color: #66bb6a;
+  }
+  .is-fail {
+    color: #ef5350;
+  }
+}
+
+.op2-roll-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.op2-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: var(--op2-bg-main);
+  border: 1px solid var(--op2-border);
+  color: var(--op2-text-sec);
+
+  i {
+    font-size: 0.55rem;
+  }
+  &.is-ok {
+    color: #66bb6a;
+    border-color: rgba(76, 175, 80, 0.45);
+    background: rgba(76, 175, 80, 0.12);
+  }
+  &.is-fail,
+  &.is-fumble {
+    color: #ef5350;
+    border-color: rgba(239, 83, 80, 0.45);
+    background: rgba(239, 83, 80, 0.12);
+  }
+  &.is-crit {
+    color: #ffca28;
+    border-color: rgba(255, 193, 7, 0.55);
+    background: rgba(255, 193, 7, 0.12);
+  }
+}
+
+/* Barra horizontal de Dano / Cura (.op2-value-strip) */
+.op2-value-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--op2-border);
+  background: var(--op2-bg-sec);
+
+  &.is-hit {
+    border-color: rgba(211, 47, 47, 0.55);
+    background: rgba(198, 40, 40, 0.12);
+    .op2-value-icon {
+      color: #ef5350;
+    }
+  }
+  &.is-heal {
+    border-color: rgba(76, 175, 80, 0.55);
+    background: rgba(76, 175, 80, 0.12);
+    .op2-value-icon {
+      color: #66bb6a;
+    }
+  }
+  &.is-miss {
+    opacity: 0.72;
+    .op2-value-icon {
+      color: var(--op2-text-sec);
+    }
+  }
+}
+
+.op2-value-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.op2-value-icon {
+  font-size: 0.85rem;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.op2-value-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--op2-text-main);
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  span {
+    font-size: 0.6rem;
+    color: var(--op2-text-sec);
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.op2-value-btns {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* Bandeja de efeitos colapsável estilo D&D 5e */
+.op2-tray {
+  border-radius: 5px;
+  background: var(--op2-surface-1, var(--op2-bg-sec));
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+  border-left: 2px solid var(--op2-accent, var(--op2-theme, #c52222));
+
+  > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 6px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--op2-text-sec);
+    cursor: pointer;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      &::before {
+        content: "";
+        inline-size: 0.6em;
+        block-size: 0.6em;
+        flex-shrink: 0;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        rotate: -45deg;
+        transform: translate(-1px, -1px);
+      }
+    }
+
+    i {
+      font-size: 0.58rem;
+      color: var(--op2-accent, var(--op2-theme, #c52222));
+    }
+  }
+
+  &[open] > summary > span::before {
+    rotate: 45deg;
+    transform: translate(0, -1px);
+  }
+}
+
+.op2-tray-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px 4px;
+}
+
+.op2-tray-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--op2-bg-main);
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+}
+
+.op2-tray-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.op2-tray-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--op2-text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Invocação / Criação */
+.op2-summon-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--op2-surface-1, var(--op2-bg-sec));
+  border: 1px solid var(--op2-border-subtle, var(--op2-border));
+
+  img {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+}
+
+.op2-summon-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  strong {
+    font-size: 0.72rem;
+    color: var(--op2-text-main);
+    line-height: 1.15;
+  }
+  span {
+    font-size: 0.58rem;
+    color: var(--op2-text-sec);
+    text-transform: uppercase;
+  }
+}
+
+/* Botões e Rodapé estilo D&D 5e */
+.op2-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: stretch;
+  margin-top: 1px;
+
+  > .op2-btn {
+    flex: 1 1 auto;
+  }
+}
+
+.op2-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  padding-top: 3px;
+  border-top: 1px solid var(--op2-border-subtle, var(--op2-border));
+  font-size: 0.6rem;
+  color: var(--op2-text-sec);
+}
+
+.op2-foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+
+  i {
+    font-size: 0.56rem;
+    opacity: 0.8;
+  }
+}
+
+/* Alertas compactos */
+.op2-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.67rem;
+  line-height: 1.25;
+
+  &.op2-alert-warn {
+    background: rgba(255, 193, 7, 0.12);
+    border: 1px solid rgba(255, 193, 7, 0.5);
+    color: var(--op2-warn, #ffca28);
+  }
+  &.op2-alert-danger {
+    background: rgba(244, 67, 54, 0.12);
+    border: 1px solid rgba(244, 67, 54, 0.5);
+    color: var(--op2-danger, #ef5350);
+  }
+  &.op2-alert-purple {
+    background: rgba(156, 39, 176, 0.12);
+    border: 1px solid rgba(171, 71, 188, 0.5);
+    color: var(--op2-purple, #ce93d8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .op2-collapse > summary::before,
+  .op2-tray > summary > span::before {
+    transition: rotate 0.18s ease;
+  }
+  .op2-collapse::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* BOTÕES GLOBAIS COMPACTOS */
+.op2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  padding: 0 7px !important;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.66rem !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: #fff;
+  background: #444;
+  transition: filter 0.15s;
+  white-space: nowrap;
+  box-shadow: none;
+
+  i {
+    font-size: 0.58rem;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.18);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  &.op2-btn-sm {
+    height: 20px !important;
+    padding: 0 6px !important;
+    font-size: 0.63rem !important;
+  }
+  &.op2-btn-xs {
+    height: 18px !important;
+    padding: 0 5px !important;
+    font-size: 0.6rem !important;
+    border-radius: 3px;
+  }
+  &.op2-btn-primary {
+    background: var(--op2-accent, var(--theme-color, var(--op2-theme, #c52222)));
+  }
+  &.op2-btn-danger {
+    background: #c62828;
+  }
+  &.op2-btn-success {
+    background: #2e7d32;
+  }
+  &.op2-btn-purple {
+    background: #7b1fa2;
+  }
+  &.op2-btn-secondary {
+    background: #1565c0;
+  }
+  &.op2-btn-muted {
+    background: var(--op2-bg-sec);
+    border-color: var(--op2-border);
+    color: var(--op2-text-main);
+  }
+}
+
+/* UTILITÁRIOS LEGADOS DE PAINEL & COMBAT TRACKER */
+.op2-panel {
+  background: var(--op2-bg-card);
+  border: 1px solid var(--op2-border);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.op2-section-title {
+  font-family: 'Special Elite', monospace;
+  color: var(--op2-text-main);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+  border-bottom: 2px solid var(--op2-border);
+  padding-bottom: 0.4rem;
+  letter-spacing: 1px;
+}
+
+.op2-weapon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--op2-bg-sec);
+  border: 1px solid var(--op2-border);
+  border-left: 3px solid var(--theme-color, #c52222);
+  border-radius: 4px;
+}
+
+.op2-mini-stat {
+  background: var(--op2-bg-sec);
+  border: 1px solid var(--op2-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+
+  &.is-pavor {
+    border-color: #7b1fa2;
+  }
+  .op2-mini-label {
+    font-weight: bold;
+    color: var(--op2-text-sec);
+  }
+  .op2-mini-controls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    input {
+      width: 28px;
+      text-align: center;
+      padding: 0;
+    }
+    button {
+      padding: 0 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  }
+}
+
+/* COMBAT TRACKER 3-PHASE BANNER */
+.op2-phase-banner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--op2-bg-main);
+  border-bottom: 1px solid var(--op2-border);
+  margin-bottom: 4px;
+
+  .op2-phase-pills {
+    display: flex;
+    flex: 1;
+    gap: 3px;
+  }
+  .op2-phase-pill {
+    flex: 1;
+    font-size: 0.68rem;
+    padding: 3px 4px;
+    border-radius: 3px;
+    border: 1px solid var(--op2-border);
+    background: var(--op2-bg-sec);
+    color: var(--op2-text-sec);
+    cursor: pointer;
+    font-weight: bold;
+    &.is-active {
+      background: #c52222;
+      border-color: #ff5252;
+      color: #fff;
+    }
+  }
+  .op2-phase-next {
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+}

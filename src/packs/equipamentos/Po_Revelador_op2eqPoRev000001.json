@@ -1,0 +1,37 @@
+{
+  "name": "Pó Revelador",
+  "type": "equipamento",
+  "_id": "op2eqPoRev000001",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "description": "<p>Pó fino e luminescente que adere a rastros sutis, impressões digitais e superfícies alteradas pelo Outro Lado.</p>",
+    "categoria": "ferramenta",
+    "preco": 1,
+    "espacos": 0.5,
+    "quantidade": 1,
+    "uses": {
+      "value": 3,
+      "max": 3
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000008,
+  "_key": "!items!op2eqPoRev000001"
+}

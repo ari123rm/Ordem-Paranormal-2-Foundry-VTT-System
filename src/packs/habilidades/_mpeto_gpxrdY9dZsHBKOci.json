@@ -10,7 +10,8 @@
       "max": 3
     },
     "costs": [],
-    "isFavorite": true
+    "isFavorite": true,
+    "tipo": "ativa"
   },
   "effects": [],
   "flags": {},

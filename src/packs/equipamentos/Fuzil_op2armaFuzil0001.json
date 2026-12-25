@@ -1,0 +1,31 @@
+{
+  "name": "Fuzil",
+  "type": "arma",
+  "_id": "op2armaFuzil0001",
+  "img": "icons/weapons/guns/gun-red.webp",
+  "system": {
+    "description": "<p>Arma de fogo tática de duas mãos com modo rajada.</p>",
+    "treinamento": "taticas",
+    "proposito": "distancia",
+    "empunhadura": "duas-maos",
+    "alcance": "longo",
+    "preco": 4,
+    "espacos": 2,
+    "quantidade": 1,
+    "danoMod": 5,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["disparo", "fogo", "rajada"],
+    "municao": { "value": 20, "max": 20, "tipo": "balas" },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 800000,
+  "_key": "!items!op2armaFuzil0001"
+}

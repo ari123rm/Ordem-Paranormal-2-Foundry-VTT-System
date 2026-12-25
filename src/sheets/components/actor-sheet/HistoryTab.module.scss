@@ -1,78 +1,233 @@
 .historyLayout {
-  display: flex;
-  gap: 2rem;
-  height: 100%;
-  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+  align-items: start;
 }
 
-.textContent {
-  flex: 1; // Ocupa o máximo de espaço possível
+@container sheet-main (inline-size < 700px) {
+  .historyLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sideColumn {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 1rem;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  background: var(--op2-surface-1);
+  border: 1px solid var(--op2-border-subtle);
+  border-radius: var(--op2-radius, 8px);
+  min-width: 0;
+}
 
-  .charName {
-    font-family: 'Special Elite', monospace;
-    font-size: 5rem;
-    color: var(--theme-color);
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    line-height: 1;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-  }
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
 
-  .subtitle {
-    font-family: 'Special Elite', monospace;
-    font-size: 1.5rem;
+.cardTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--op2-text-sec);
+
+  i {
     color: var(--theme-color);
-    margin: 0;
-    text-transform: uppercase;
-    opacity: 0.8;
   }
+}
+
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  color: var(--op2-text-main);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .editorWrapper {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 400px;
 
-  /* Estiliza o Web Component do Foundry por dentro */
   prose-mirror {
+    display: flex;
+    flex-direction: column;
     flex: 1;
-    background: transparent;
-    color: var(--op2-text-main); // <-- RESOLVE O TEXTO INVISÍVEL
-    font-family: 'Georgia', serif;
-    font-size: 1.1rem;
+    min-height: 360px;
+    background: var(--op2-surface-2);
+    border: 1px solid var(--op2-border-subtle);
+    border-radius: var(--op2-radius-sm, 6px);
+    padding: 0.65rem 0.85rem;
+    color: var(--op2-text-main);
+    font-family: var(--op2-font-ui, sans-serif);
+    font-size: 0.92rem;
     line-height: 1.6;
-    border: none;
-    
-    // Customiza a barra de ferramentas do editor
-    --prosemirror-menu-background: var(--op2-bg-card);
+    overflow-y: auto;
+
+    --prosemirror-menu-background: var(--op2-surface-1);
     --prosemirror-menu-color: var(--op2-text-main);
-    --prosemirror-menu-border: 1px solid var(--op2-border);
+    --prosemirror-menu-border: 1px solid var(--op2-border-subtle);
+  }
+
+  prose-mirror .editor-content {
+    min-height: 300px;
+    overflow-y: visible;
   }
 }
 
-.imageContent {
-  width: 320px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+.pecadoInput {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  padding: 0.6rem 0.7rem !important;
+  border-radius: var(--op2-radius-sm, 6px) !important;
+  border: 1px solid var(--op2-border-subtle) !important;
+  background: var(--op2-surface-2) !important;
+  box-shadow: none !important;
+  color: var(--op2-text-main) !important;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.86rem;
+  line-height: 1.5;
 
-  img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    // <-- Sombra dinâmica para não ficar preta no Light Mode
-    filter: drop-shadow(0 0 15px var(--op2-shadow));
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 1px;
+  }
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  border: 1px solid var(--theme-color);
+  background: var(--theme-color);
+  color: #ffffff;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.emptyState {
+  margin: 0;
+  color: var(--op2-text-sec);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.relationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.relationRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  border-radius: var(--op2-radius-sm, 6px);
+}
+
+.relationTop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.relInput {
+  flex: 1;
+  min-width: 0;
+  height: 28px !important;
+  padding: 0 0.5rem !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--op2-border-subtle) !important;
+  background: var(--op2-surface-1) !important;
+  box-shadow: none !important;
+  color: var(--op2-text-main) !important;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.82rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 1px;
+  }
+}
+
+.relScore {
+  width: 68px;
+  height: 28px !important;
+  padding: 0 0.35rem !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--op2-border-subtle) !important;
+  background: var(--op2-surface-1) !important;
+  box-shadow: none !important;
+  color: var(--op2-text-main) !important;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  flex-shrink: 0;
+
+  option {
+    background: var(--op2-bg-sec);
+    color: var(--op2-text-main);
+  }
+}
+
+.deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--op2-text-sec);
+  font-size: 0.78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--op2-danger);
+    background: rgba(244, 67, 54, 0.14);
   }
 }

@@ -1,0 +1,37 @@
+{
+  "name": "Óculos Escuros",
+  "type": "equipamento",
+  "_id": "op2eqOculosEsc01",
+  "img": "icons/svg/blind.svg",
+  "system": {
+    "description": "<p>Protege a visão contra clarões e reduz o contato visual direto (concede +1 passo em testes contra habilidades que exigem encarar os olhos, como Sentenciar).</p>",
+    "categoria": "geral",
+    "preco": 1,
+    "espacos": 0,
+    "quantidade": 1,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "aplicaCondicao": "",
+    "bonusDie": 0,
+    "stepMod": 0,
+    "empunhado": false,
+    "vestido": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 2000018,
+  "_key": "!items!op2eqOculosEsc01"
+}

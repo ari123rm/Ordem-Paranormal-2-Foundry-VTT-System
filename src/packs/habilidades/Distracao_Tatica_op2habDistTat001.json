@@ -1,0 +1,50 @@
+{
+  "name": "Distração Tática",
+  "type": "habilidade",
+  "_id": "op2habDistTat001",
+  "img": "icons/svg/daze.svg",
+  "system": {
+    "description": "<p>Cria uma abertura ou ruído súbito para desviar a atenção de um inimigo, deixando-o <strong>Distraído</strong>.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "Curto",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "atributoChave": "emocao",
+    "testeResistencia": {
+      "ativo": false,
+      "pericia": "disciplina",
+      "efeito": "evita"
+    },
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "distraido",
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [
+      {
+        "amount": 1,
+        "type": "PD"
+      }
+    ],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900006,
+  "_key": "!items!op2habDistTat001"
+}

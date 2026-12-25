@@ -1,17 +1,18 @@
 import React from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { CharacterSheetApp } from "./components/CharacterSheetApp";
+import { SYSTEM_ID } from "../rules/constants";
+import type { Op2ActorLike } from "../types/models";
 
 export class CharacterSheet extends foundry.applications.sheets.ActorSheetV2 {
-  static DEFAULT_OPTIONS = {
-    classes: ["fvtt-ts-react-boilerplate", "sheet", "actor"],
-    // O Foundry V12 (AppV2) usa esse bloco para definir o tamanho inicial
+  static override DEFAULT_OPTIONS = {
+    classes: [SYSTEM_ID, "sheet", "actor", "character"],
     window: {
-      resizable: true, // Garante que o jogador pode arrastar as bordas
+      resizable: true
     },
-    position: { 
-      width: 950, 
-      height: 750 
+    position: {
+      width: 980,
+      height: 780
     }
   };
 
@@ -28,7 +29,9 @@ export class CharacterSheet extends foundry.applications.sheets.ActorSheetV2 {
   ) {
     const content = args[1];
     if (!this.#root) this.#root = createRoot(content);
-    this.#root.render(React.createElement(CharacterSheetApp, { actor: this.document }));
+    this.#root.render(
+      React.createElement(CharacterSheetApp, { actor: this.document as Op2ActorLike })
+    );
   }
 
   override async close(...args: Parameters<foundry.applications.sheets.ActorSheetV2["close"]>) {

@@ -1,0 +1,31 @@
+{
+  "name": "Pistola",
+  "type": "arma",
+  "_id": "op2armaPistola01",
+  "img": "icons/weapons/guns/gun-pistol-brass.webp",
+  "system": {
+    "description": "<p>Arma de fogo semiautomática tática.</p>",
+    "treinamento": "taticas",
+    "proposito": "distancia",
+    "empunhadura": "uma-mao",
+    "alcance": "longo",
+    "preco": 2,
+    "espacos": 1,
+    "quantidade": 1,
+    "danoMod": 3,
+    "danoTipo": "perfuracao",
+    "danoElemento": "mundano",
+    "naoLetal": false,
+    "tracos": ["disparo", "fogo", "pequena"],
+    "municao": { "value": 10, "max": 10, "tipo": "balas" },
+    "equipado": false,
+    "isFavorite": false,
+    "cosmetico": false
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "sort": 700000,
+  "_key": "!items!op2armaPistola01"
+}

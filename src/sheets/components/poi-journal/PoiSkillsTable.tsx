@@ -31,11 +31,11 @@ export const renderRichText = (text: string) => {
 };
 
 const PERICIAS = [
-  "Acrobacia", "Aptidão (Artes)", "Aptidão (Atualidades)", "Aptidão (Burocracia)", 
-  "Aptidão (Exatas)", "Aptidão (Humanas)", "Aptidão (Tática)", "Atletismo", "Crime", 
-  "Disciplina", "Enganação", "Furtividade", "Intimidar", "Intuição", "Luta", 
-  "Máquinas", "Medicina", "Ocultismo", "Percepção", "Persuasão", 
-  "Pesquisar", "Pontaria", "Sobrevivência", "Tecnologia", "Vigor"
+  "Acrobacia", "Aptidão (Artes)", "Aptidão (Atualidades)", "Aptidão (Burocracia)",
+  "Aptidão (Erudição)", "Aptidão (Exatas)", "Aptidão (Humanas)", "Aptidão (Tática)",
+  "Atletismo", "Carisma", "Crime", "Disciplina", "Enganação", "Furtividade",
+  "Inspecionar", "Intimidar", "Intuição", "Luta", "Máquinas", "Medicina",
+  "Ocultismo", "Percepção", "Pontaria", "Sobrevivência", "Tecnologia", "Vigor"
 ];
 
 const getSkillColorClass = (skills: string[]) => {
@@ -44,16 +44,49 @@ const getSkillColorClass = (skills: string[]) => {
   
   if (mainSkill.includes("intuição")) return "color-cyan";
   if (mainSkill.includes("percepção")) return "color-green";
-  if (mainSkill.includes("pesquisar")) return "color-yellow";
+  if (mainSkill.includes("inspecionar") || mainSkill.includes("pesquisar")) return "color-yellow";
   if (mainSkill.includes("medicina") || mainSkill.includes("sobrevivência") || mainSkill.includes("ocultismo") || mainSkill.includes("disciplina")) return "color-purple";
   if (mainSkill.includes("acrobacia") || mainSkill.includes("atletismo") || mainSkill.includes("luta") || mainSkill.includes("pontaria") || mainSkill.includes("vigor")) return "color-red";
-  if (mainSkill.includes("enganação") || mainSkill.includes("intimidar") || mainSkill.includes("persuasão")) return "color-orange";
+  if (mainSkill.includes("enganação") || mainSkill.includes("intimidar") || mainSkill.includes("carisma") || mainSkill.includes("persuasão")) return "color-orange";
   if (mainSkill.includes("aptidão") || mainSkill.includes("máquinas") || mainSkill.includes("tecnologia")) return "color-blue";
   
   return "color-gray";
 };
 
-export const PoiSkillsTable = ({ skillGroups, isEditable, updateGroupLabel, addSkillGroup, removeSkillGroup, addCheckToGroup, updateCheck, removeCheck, toggleSkill }: any) => {
+interface SkillCheckEntry {
+  dt: string | number;
+  info: string;
+}
+
+interface SkillGroupEntry {
+  skills: string[];
+  customLabel?: string;
+  checks: SkillCheckEntry[];
+}
+
+interface PoiSkillsTableProps {
+  skillGroups?: SkillGroupEntry[];
+  isEditable: boolean;
+  updateGroupLabel: (gIdx: number, val: string) => void;
+  addSkillGroup: () => void;
+  removeSkillGroup: (gIdx: number) => void;
+  addCheckToGroup: (gIdx: number) => void;
+  updateCheck: (gIdx: number, cIdx: number, key: string, val: string) => void;
+  removeCheck: (gIdx: number, cIdx: number) => void;
+  toggleSkill: (gIdx: number, skill: string) => void;
+}
+
+export const PoiSkillsTable: React.FC<PoiSkillsTableProps> = ({
+  skillGroups,
+  isEditable,
+  updateGroupLabel,
+  addSkillGroup,
+  removeSkillGroup,
+  addCheckToGroup,
+  updateCheck,
+  removeCheck,
+  toggleSkill
+}) => {
   if (!skillGroups || skillGroups.length === 0) {
     if (!isEditable) return null;
   }
@@ -70,9 +103,9 @@ export const PoiSkillsTable = ({ skillGroups, isEditable, updateGroupLabel, addS
           </tr>
         </thead>
         <tbody>
-          {(skillGroups || []).map((group: any, gIdx: number) => (
+          {(skillGroups || []).map((group: SkillGroupEntry, gIdx: number) => (
             <React.Fragment key={gIdx}>
-              {(group.checks || []).map((check: any, cIdx: number) => (
+              {(group.checks || []).map((check: SkillCheckEntry, cIdx: number) => (
                 <tr key={cIdx} className={styles[getSkillColorClass(group.skills)]}>
                   
                   {cIdx === 0 && (
@@ -93,7 +126,7 @@ export const PoiSkillsTable = ({ skillGroups, isEditable, updateGroupLabel, addS
                           {/* AQUI ESTAVA O BUG DO RESET! Agora usa a função segura */}
                           <input 
                             type="text" 
-                            placeholder="Ex: [L] (apenas Victor)" 
+                            placeholder="Ex: [L] (apenas Agente)" 
                             defaultValue={group.customLabel || ""} 
                             onBlur={e => updateGroupLabel(gIdx, e.target.value)} 
                           />

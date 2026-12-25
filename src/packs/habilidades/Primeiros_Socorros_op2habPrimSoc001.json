@@ -1,0 +1,45 @@
+{
+  "name": "Primeiros Socorros",
+  "type": "habilidade",
+  "_id": "op2habPrimSoc001",
+  "img": "icons/svg/heal.svg",
+  "system": {
+    "description": "<p>Você realiza cuidados emergenciais em um aliado adjacente, recuperando <strong>1d6 PV</strong>.</p>",
+    "tipo": "ativa",
+    "fase": "geral",
+    "alcance": "Toque",
+    "alvo": "",
+    "duracao": "Instantâneo",
+    "sustentadoCusto": "",
+    "atributoChave": "emocao",
+    "testeResistencia": {
+      "ativo": false,
+      "pericia": "disciplina",
+      "efeito": "evita"
+    },
+    "danoFormula": "",
+    "danoTipo": "impacto",
+    "danoElemento": "mundano",
+    "isPerda": false,
+    "curaFormula": "1d6",
+    "curaRecurso": "pv",
+    "aplicaCondicao": "",
+    "aplicaPavor": false,
+    "bonusDie": 0,
+    "stepMod": 0,
+    "costs": [],
+    "isFavorite": false,
+    "uses": {
+      "value": 0,
+      "max": 0
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "sort": 900002,
+  "_key": "!items!op2habPrimSoc001"
+}

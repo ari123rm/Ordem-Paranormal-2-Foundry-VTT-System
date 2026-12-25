@@ -39,9 +39,9 @@
         2
       ],
       "_id": "IqxK6nit7eojKFkb",
-      "name": "MACHUCADO",
+      "name": "CONTUSÃO",
       "img": "icons/skills/wounds/injury-pain-body-orange.webp",
-      "description": "<p>Seu Físico diminui em um passo até o fim da cena.</p>",
+      "description": "<p>Fica com o Físico enfraquecido (reduz em um passo).</p>",
       "drawn": false,
       "flags": {},
       "_stats": {

@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from "react";
+import { enrichHtmlSafe } from "../../../integrations/foundry-helpers";
 
-export const EnrichedHtml = ({ content }: { content: string }) => {
+export const EnrichedHtml: React.FC<{ content: string }> = ({ content }) => {
   const [enriched, setEnriched] = useState("");
 
   useEffect(() => {
-    // O TextEditor do Foundry transforma links, fórmulas e UUIDs em elementos interativos
-    TextEditor.enrichHTML(content, { async: true }).then(setEnriched);
+    let active = true;
+    void enrichHtmlSafe(content || "").then((html) => {
+      if (active) setEnriched(html);
+    });
+    return () => {
+      active = false;
+    };
   }, [content]);
 
-  // A classe "editor-content" injeta o CSS global do Foundry para textos
-  return (
-    <div 
-      className="editor-content" 
-      dangerouslySetInnerHTML={{ __html: enriched }} 
-    />
-  );
+  return <div className="editor-content" dangerouslySetInnerHTML={{ __html: enriched }} />;
 };

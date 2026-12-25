@@ -34,7 +34,7 @@
 
     input {
       width: 60px;
-      background: rgba(0, 0, 0, 0.4);
+      background: var(--op2-bg-card);
       border: 1px solid var(--op2-border);
       border-radius: 4px;
       color: var(--op2-text-main);
@@ -57,7 +57,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--op2-bg-card);
     padding: 0.6rem 1rem;
     border: 1px solid var(--op2-border);
     border-radius: 6px;
@@ -74,8 +74,8 @@
       cursor: pointer;
       padding-bottom: 2px;
       
-      &:focus { outline: none; border-bottom-color: var(--theme-color, #c52222); color: white; }
-      option { background: #1a1a1a; color: white; }
+      &:focus { outline: none; border-bottom-color: var(--theme-color, #c52222); color: var(--op2-text-main); }
+      option { background: var(--op2-bg-sec); color: var(--op2-text-main); }
     }
 
     .staticLabel {
