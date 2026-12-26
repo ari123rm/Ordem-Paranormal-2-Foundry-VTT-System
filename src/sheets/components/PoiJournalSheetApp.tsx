@@ -3,6 +3,7 @@ import React, { useRef, useEffect } from "react";
 import { PoiHeader } from "./poi-journal/PoiHeader";
 import { PoiChallenge } from "./poi-journal/PoiChallenge";
 import { PoiSkillsTable } from "./poi-journal/PoiSkillsTable";
+import { PoiToolsTable, type PoiToolEntry } from "./poi-journal/PoiToolsTable";
 import { EnrichedHtml } from "./actor-sheet/EnrichedHtml";
 
 interface PoiSystemData {
@@ -23,6 +24,7 @@ interface PoiSystemData {
     customLabel?: string;
     checks: Array<{ dt: string | number; info: string }>;
   }>;
+  tools?: PoiToolEntry[];
   description?: string;
 }
 
@@ -153,6 +155,74 @@ export const PoiJournalApp: React.FC<{
     void updateField("skillGroups", groups);
   };
 
+  const addTool = () => {
+    const next: PoiToolEntry[] = [
+      ...(system.tools || []),
+      {
+        equipmentName: "",
+        itemUuid: "",
+        img: "",
+        result: "",
+        revealUuid: "",
+        revealLabel: ""
+      }
+    ];
+    void updateField("tools", next);
+  };
+
+  const updateTool = (index: number, patch: Partial<PoiToolEntry>) => {
+    const tools = foundry.utils.deepClone(system.tools || []) as PoiToolEntry[];
+    if (!tools[index]) return;
+    tools[index] = { ...tools[index], ...patch };
+    void updateField("tools", tools);
+  };
+
+  const removeTool = (index: number) => {
+    void updateField(
+      "tools",
+      (system.tools || []).filter((_, i) => i !== index)
+    );
+  };
+
+  const handleDropItemOnTool = (index: number, dataTransfer: DataTransfer) => {
+    void (async () => {
+      try {
+        const raw = dataTransfer.getData("text/plain");
+        if (!raw) return;
+        const data = JSON.parse(raw) as { type?: string; uuid?: string };
+        if (data.type !== "Item" || !data.uuid) return;
+        const doc = (await fromUuid(data.uuid)) as { name?: string; img?: string } | null;
+        if (!doc) return;
+        updateTool(index, {
+          equipmentName: doc.name ?? "",
+          itemUuid: data.uuid,
+          img: doc.img ?? ""
+        });
+      } catch (err) {
+        console.error("[OP2] Erro ao vincular item na ferramenta do POI:", err);
+      }
+    })();
+  };
+
+  const handleDropRevealOnTool = (index: number, dataTransfer: DataTransfer) => {
+    void (async () => {
+      try {
+        const raw = dataTransfer.getData("text/plain");
+        if (!raw) return;
+        const data = JSON.parse(raw) as { type?: string; uuid?: string };
+        if (!data.uuid) return;
+        const doc = (await fromUuid(data.uuid)) as { name?: string } | null;
+        if (!doc) return;
+        updateTool(index, {
+          revealUuid: data.uuid,
+          revealLabel: doc.name ?? ""
+        });
+      } catch (err) {
+        console.error("[OP2] Erro ao vincular handout/áudio na ferramenta do POI:", err);
+      }
+    })();
+  };
+
   useEffect(() => {
     const el = editorRef.current as ProseMirrorEl | null;
     if (!el) return;
@@ -205,6 +275,17 @@ export const PoiJournalApp: React.FC<{
           removeCheck={removeCheck}
           toggleSkill={toggleSkill}
           updateGroupLabel={updateGroupLabel}
+        />
+
+        <PoiToolsTable
+          pageName={page.name ?? ""}
+          tools={system.tools}
+          isEditable={isEditable}
+          addTool={addTool}
+          updateTool={updateTool}
+          removeTool={removeTool}
+          onDropItemOnTool={handleDropItemOnTool}
+          onDropRevealOnTool={handleDropRevealOnTool}
         />
 
         <div className={styles.poiDescription}>

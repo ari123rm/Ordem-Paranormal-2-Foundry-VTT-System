@@ -1,0 +1,362 @@
+.toolsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.toolsTable {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 3px solid #163047;
+  border-bottom: 2px solid #163047;
+  color: #f4f7fb;
+  overflow: hidden;
+  border-radius: 4px;
+
+  td,
+  th {
+    border: 1px solid rgba(22, 48, 71, 0.55);
+    padding: 8px 10px;
+  }
+}
+
+.toolsBanner {
+  background: #2b5b84;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 12px !important;
+
+  i {
+    margin-right: 0.45rem;
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+}
+
+.rowEven {
+  background: #4d80a8;
+}
+
+.rowOdd {
+  background: #5a8db4;
+}
+
+.emptyCell {
+  background: #4d80a8;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.toolCol {
+  width: 26%;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.toolColEdit {
+  width: 36%;
+  min-width: 175px;
+  vertical-align: top;
+}
+
+.toolReadBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.toolLinkBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px 6px !important;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+}
+
+.toolReadName {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.toolIcon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(15, 28, 40, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 2px;
+}
+
+.toolIconSmall {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: rgba(15, 28, 40, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.toolEditBox {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+
+  select,
+  input {
+    width: 100%;
+    height: 26px !important;
+    padding: 0 6px !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #16222e !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: none !important;
+  }
+}
+
+.toolNameRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropHint {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  text-align: center;
+}
+
+.linkBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #141920;
+  color: #e6f2ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.clearLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none;
+  background: transparent;
+  color: #ff8a80;
+  cursor: pointer;
+  box-shadow: none;
+  font-size: 0.65rem;
+}
+
+.resultCol {
+  vertical-align: top;
+}
+
+.resultReadBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resultText {
+  color: #ffffff;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+
+  strong,
+  b {
+    color: #ffffff;
+    font-weight: 800;
+  }
+}
+
+.calloutPill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #141920;
+  color: #f4f7fb;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  vertical-align: baseline;
+}
+
+.toolActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  padding: 0 8px !important;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 25, 32, 0.78);
+  color: #f4f7fb;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: #141920;
+    border-color: #ffffff;
+  }
+}
+
+.actionBtnShow {
+  background: #1b5e20;
+  border-color: #81c784;
+
+  &:hover {
+    background: #2e7d32;
+  }
+}
+
+.actionBtnAudio {
+  background: #4a148c;
+  border-color: #ce93d8;
+
+  &:hover {
+    background: #6a1b9a;
+  }
+}
+
+.resultEditBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  textarea {
+    width: 100%;
+    min-height: 58px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.92);
+    color: #16222e;
+    font-family: inherit;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    resize: vertical;
+  }
+}
+
+.revealEditRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  input {
+    flex: 1;
+    min-width: 180px;
+    height: 24px !important;
+    padding: 0 6px !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #16222e !important;
+    font-size: 0.76rem;
+    box-shadow: none !important;
+  }
+}
+
+.actionCol {
+  width: 8%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.delBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none;
+  border-radius: 4px;
+  background: #c62828;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover {
+    background: #b71c1c;
+  }
+}
+
+.addToolBtn {
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 7px 10px !important;
+  border: 1px dashed #2b5b84;
+  border-radius: 4px;
+  background: #b1cbea;
+  color: #163047;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: none;
+
+  &:hover {
+    background: #9cbde3;
+  }
+}

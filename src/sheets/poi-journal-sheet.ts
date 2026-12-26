@@ -22,12 +22,15 @@ export class PoiJournalSheet extends JournalPageSheet {
   }
 
   override async _renderInner() {
-    return $(`<div class="poi-react-container" style="height: 100%; display: flex; flex-direction: column; overflow-y: hidden;"></div>`);
+    return $(`<form class="poi-react-container" autocomplete="off" style="height: 100%; display: flex; flex-direction: column; overflow-y: hidden;"></form>`);
   }
 
   override activateListeners(html: JQuery) {
     super.activateListeners(html);
     const container = html.find('.poi-react-container')[0] || html[0];
+    if (container instanceof HTMLFormElement) {
+      container.addEventListener("submit", (ev) => ev.preventDefault());
+    }
 
     if (this.#root && this.#container !== container) {
       this.#root.unmount();
