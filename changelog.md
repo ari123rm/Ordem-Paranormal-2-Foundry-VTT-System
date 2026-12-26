@@ -2,6 +2,15 @@
 
 Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 
+## [0.1.2] - 2026-12-26
+### Adicionado
+- Botão compacto (apenas ícone) para **enviar qualquer informação ao chat** nas tabelas de **Perícias**, **Ferramentas** e **Desafios** dos Pontos de Interesse.
+- Suporte nativo a **arrastar e soltar links `@UUID`** do Foundry diretamente no texto de Perícias, Ferramentas e Desafios (clicáveis tanto no POI quanto no chat).
+- Botão de **dado** ao lado de cada **DT** nas Perícias do POI para solicitar o teste no chat aos jogadores; ao rolar, o card exibe claramente **`PASSOU · DT X`** ou **`FALHOU · DT X`**.
+
+### Corrigido
+- Alinhamento do `<select>` de perícias no modo edição dos POIs e wrapper `<form>` em `PoiJournalSheet`.
+
 ## [0.1.1] - 2026-12-26
 ### Adicionado
 - Suporte nativo a **Equipamentos / Ferramentas** nos Pontos de Interesse (`type: "poi"`), com tabela azul fiel ao livro (**FERRAMENTAS**).

@@ -203,6 +203,36 @@ async function handleChatActionClick(
       return;
     }
 
+    case "roll-poi-check": {
+      const skillKey = (btn.dataset.skillKey || "") as import("../rules/constants").SkillKey;
+      const skillLabel = btn.dataset.skillLabel || skillKey;
+      const dt = Number(btn.dataset.dt ?? 0);
+      const poiName = btn.dataset.poiName || "";
+      if (!skillKey) return;
+      const actors = getTargetActorsForAction(btn);
+      const roller = actors[0];
+      if (!roller) {
+        ui.notifications?.warn(
+          "Selecione um token no mapa (ou vincule um personagem ao usuário) para rolar o teste."
+        );
+        return;
+      }
+      const rollerSys = getActorSystem(roller);
+      const skillData = rollerSys.pericias[skillKey];
+      if (!skillData) {
+        ui.notifications?.warn(`Perícia '${skillLabel}' não encontrada na ficha de ${roller.name}.`);
+        return;
+      }
+      await rollTest(roller, {
+        skillName: poiName ? `${skillLabel} — ${poiName}` : skillLabel,
+        skillKey,
+        baseAttrKey: (skillData.base as "fisico" | "mente" | "emocao") ?? "mente",
+        skillValue: skillData.value,
+        dtOverride: Number.isFinite(dt) && dt > 0 ? dt : null
+      });
+      return;
+    }
+
     case "roll-defense": {
       const targets = getTargetActorsForAction(btn);
       const defender = targets[0];

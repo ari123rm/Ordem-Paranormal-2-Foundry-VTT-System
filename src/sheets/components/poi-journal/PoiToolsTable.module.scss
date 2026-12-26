@@ -196,82 +196,68 @@
   vertical-align: top;
 }
 
-.resultReadBox {
+.resultReadWrap {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 8px;
 }
 
 .resultText {
+  flex: 1;
+  min-width: 0;
   color: #ffffff;
   font-size: 0.92rem;
-  line-height: 1.45;
-  white-space: pre-wrap;
+  line-height: 1.5;
 
   strong,
   b {
     color: #ffffff;
     font-weight: 800;
   }
+
+  :global(.content-link) {
+    background: #141920 !important;
+    color: #e8f1fa !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-weight: 700;
+    text-decoration: none;
+
+    i {
+      color: #8cc2f5 !important;
+      margin-right: 4px;
+    }
+
+    &:hover {
+      background: #1f2b38 !important;
+      border-color: #ffffff !important;
+    }
+  }
 }
 
-.calloutPill {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: 4px;
-  background: #141920;
-  color: #f4f7fb;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  vertical-align: baseline;
-}
-
-.toolActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.actionBtn {
+.iconActionBtn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  width: 24px;
   height: 24px !important;
+  min-width: 24px !important;
   min-height: 0 !important;
-  min-width: 0 !important;
-  padding: 0 8px !important;
+  padding: 0 !important;
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(20, 25, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(20, 25, 32, 0.72);
   color: #f4f7fb;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
   cursor: pointer;
+  flex-shrink: 0;
   box-shadow: none;
-  white-space: nowrap;
 
   &:hover {
     background: #141920;
     border-color: #ffffff;
-  }
-}
-
-.actionBtnShow {
-  background: #1b5e20;
-  border-color: #81c784;
-
-  &:hover {
-    background: #2e7d32;
-  }
-}
-
-.actionBtnAudio {
-  background: #4a148c;
-  border-color: #ce93d8;
-
-  &:hover {
-    background: #6a1b9a;
   }
 }
 
