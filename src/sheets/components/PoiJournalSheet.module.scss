@@ -57,13 +57,39 @@
     font-weight: 900;
   }
 
-  .renderedInfo {
+.renderedInfo {
+  color: #1a1a1a;
+  line-height: 1.4;
+  white-space: pre-wrap;
+
+  strong, b {
+    font-weight: 900;
     color: #1a1a1a;
-    line-height: 1.4;
-    white-space: pre-wrap; /* Mantém as quebras de linha dadas no Enter! */
-    
-    strong, b {
-      font-weight: 900;
-      color: #1a1a1a;
-    }
   }
+}
+
+:global(.op2-poi-pill) {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.82em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  vertical-align: baseline;
+}
+
+:global(.op2-poi-pill-light) {
+  background: #aae0a1;
+  color: #1a1a1a;
+}
+
+:global(.op2-poi-pill-dark) {
+  background: #141920;
+  color: #f4f7fb;
+}
+
+:global(.op2-poi-lock) {
+  font-size: 0.85em;
+  margin-right: 4px;
+  color: #1a1a1a;
+}

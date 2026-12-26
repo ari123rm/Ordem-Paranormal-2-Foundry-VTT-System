@@ -22,24 +22,24 @@ export class PoiJournalSheet extends JournalPageSheet {
   }
 
   override async _renderInner() {
-    return $(`<form class="poi-react-container" autocomplete="off" style="height: 100%; display: flex; flex-direction: column; overflow-y: hidden;"></form>`);
+    return $(`<div class="poi-outer" style="height: 100%;"><form class="poi-react-container" autocomplete="off" style="height: 100%; display: flex; flex-direction: column; overflow-y: hidden;"></form></div>`);
   }
 
   override activateListeners(html: JQuery) {
     super.activateListeners(html);
-    const container = html.find('.poi-react-container')[0] || html[0];
-    if (container instanceof HTMLFormElement) {
-      container.addEventListener("submit", (ev) => ev.preventDefault());
+    const form = html.find("form.poi-react-container")[0] || html.find(".poi-react-container")[0] || html[0];
+    if (form instanceof HTMLFormElement) {
+      form.addEventListener("submit", (ev) => ev.preventDefault());
     }
 
-    if (this.#root && this.#container !== container) {
+    if (this.#root && this.#container !== form) {
       this.#root.unmount();
       this.#root = null;
     }
 
     if (!this.#root) {
-      this.#container = container;
-      this.#root = createRoot(container);
+      this.#container = form;
+      this.#root = createRoot(form);
     }
 
     // Passamos a "sheetInstance" para o React poder gravar o scroll nela

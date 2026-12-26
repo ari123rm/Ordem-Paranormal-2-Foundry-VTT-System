@@ -97,8 +97,8 @@ export function renderRollStrip(res: EvaluatedTestResult, actorUuid?: string): s
   if (res.dt !== null) {
     tags.push(
       res.isSuccess
-        ? `<span class="op2-status-tag is-ok"><i class="fas fa-check"></i> DT ${res.dt}</span>`
-        : `<span class="op2-status-tag is-fail"><i class="fas fa-times"></i> DT ${res.dt}</span>`
+        ? `<span class="op2-status-tag is-ok"><i class="fas fa-check"></i> PASSOU · DT ${res.dt}</span>`
+        : `<span class="op2-status-tag is-fail"><i class="fas fa-times"></i> FALHOU · DT ${res.dt}</span>`
     );
   }
   if (res.isCrit && !res.isCritFail) {

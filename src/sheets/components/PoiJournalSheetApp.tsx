@@ -204,25 +204,6 @@ export const PoiJournalApp: React.FC<{
     })();
   };
 
-  const handleDropRevealOnTool = (index: number, dataTransfer: DataTransfer) => {
-    void (async () => {
-      try {
-        const raw = dataTransfer.getData("text/plain");
-        if (!raw) return;
-        const data = JSON.parse(raw) as { type?: string; uuid?: string };
-        if (!data.uuid) return;
-        const doc = (await fromUuid(data.uuid)) as { name?: string } | null;
-        if (!doc) return;
-        updateTool(index, {
-          revealUuid: data.uuid,
-          revealLabel: doc.name ?? ""
-        });
-      } catch (err) {
-        console.error("[OP2] Erro ao vincular handout/áudio na ferramenta do POI:", err);
-      }
-    })();
-  };
-
   useEffect(() => {
     const el = editorRef.current as ProseMirrorEl | null;
     if (!el) return;
@@ -252,6 +233,7 @@ export const PoiJournalApp: React.FC<{
 
       <div className={styles.contentWrapper}>
         <PoiChallenge
+          pageName={page.name ?? ""}
           challenges={system.challenges}
           isEditable={isEditable}
           addChallenge={addChallenge}
@@ -266,6 +248,7 @@ export const PoiJournalApp: React.FC<{
         />
 
         <PoiSkillsTable
+          pageName={page.name ?? ""}
           skillGroups={system.skillGroups}
           isEditable={isEditable}
           addSkillGroup={addSkillGroup}
@@ -285,7 +268,6 @@ export const PoiJournalApp: React.FC<{
           updateTool={updateTool}
           removeTool={removeTool}
           onDropItemOnTool={handleDropItemOnTool}
-          onDropRevealOnTool={handleDropRevealOnTool}
         />
 
         <div className={styles.poiDescription}>
