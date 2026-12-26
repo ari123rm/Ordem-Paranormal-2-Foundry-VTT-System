@@ -43,6 +43,18 @@ function definePoiSchema() {
       { initial: [] }
     ),
 
+    tools: new fields.ArrayField(
+      new fields.SchemaField({
+        equipmentName: new fields.StringField({ required: false, nullable: false, initial: "" }),
+        itemUuid: new fields.StringField({ required: false, nullable: false, initial: "" }),
+        img: new fields.StringField({ required: false, nullable: false, initial: "" }),
+        result: new fields.StringField({ required: false, nullable: false, initial: "" }),
+        revealUuid: new fields.StringField({ required: false, nullable: false, initial: "" }),
+        revealLabel: new fields.StringField({ required: false, nullable: false, initial: "" })
+      }),
+      { initial: [] }
+    ),
+
     description: new fields.HTMLField({ initial: "" })
   };
 }

@@ -2,6 +2,12 @@
 
 Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 
+## [0.1.1] - 2026-12-26
+### Adicionado
+- Suporte nativo a **Equipamentos / Ferramentas** nos Pontos de Interesse (`type: "poi"`), com tabela azul fiel ao livro (**FERRAMENTAS**).
+- Drag & drop de itens da barra lateral (exibindo ícone e nome clicável) e de Handouts (`JournalEntry` / `JournalEntryPage`) ou Áudios (`PlaylistSound`).
+- Ações em 1 clique no modo leitura: **Enviar ao Chat**, **Abrir**, **Mostrar aos Jogadores** e **Tocar/Parar Áudio**.
+
 ## [0.1.0] - 2026-12-25
 ### Adicionado
 - Motor de regras do Playtest Gamma v1.0 (rolagens, Pavor, RD, Lesões, Traumas, Falhas Críticas, Condições e 3 fases de combate).
