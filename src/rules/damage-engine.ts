@@ -9,6 +9,10 @@ export interface DamageReductionConfig {
   porTipo?: Partial<Record<DamageType, number>>;
   excecaoTipos?: DamageType[];
   excecaoElementos?: ElementType[];
+  imunidadesTipos?: DamageType[];
+  imunidadesElementos?: ElementType[];
+  resistenciasTipos?: DamageType[];
+  resistenciasElementos?: ElementType[];
   imuneArmasDeFogo?: boolean;
 }
 
@@ -32,6 +36,8 @@ export interface DamageApplicationInput {
   rd?: DamageReductionConfig;
   immuneDamageTypes?: readonly DamageType[];
   immuneElements?: readonly ElementType[];
+  resistantDamageTypes?: readonly DamageType[];
+  resistantElements?: readonly ElementType[];
   targetResource: ResourceSnapshot;
   isAlquebrado?: boolean;
   hasTept?: boolean;
@@ -49,6 +55,7 @@ export interface DamageApplicationResult {
   paSpent: number;
   paReduction: number;
   immune: boolean;
+  resistant: boolean;
   finalDamage: number;
   tempAbsorbed: number;
   valueDamage: number;
@@ -88,6 +95,7 @@ export function calculateDamageApplication(input: DamageApplicationInput): Damag
       paSpent: 0,
       paReduction: 0,
       immune: true,
+      resistant: false,
       finalDamage: 0,
       tempAbsorbed: 0,
       valueDamage: 0,
@@ -105,11 +113,28 @@ export function calculateDamageApplication(input: DamageApplicationInput): Damag
     };
   };
 
+  const immuneDamageSet = new Set<DamageType>([
+    ...(rd.imunidadesTipos ?? []),
+    ...(input.immuneDamageTypes ?? [])
+  ]);
+  const immuneElementSet = new Set<ElementType>([
+    ...(rd.imunidadesElementos ?? []),
+    ...(input.immuneElements ?? [])
+  ]);
+  const resistantDamageSet = new Set<DamageType>([
+    ...(rd.resistenciasTipos ?? []),
+    ...(input.resistantDamageTypes ?? [])
+  ]);
+  const resistantElementSet = new Set<ElementType>([
+    ...(rd.resistenciasElementos ?? []),
+    ...(input.resistantElements ?? [])
+  ]);
+
   if (!input.isLoss) {
-    if (input.immuneDamageTypes?.includes(input.damageType)) {
+    if (immuneDamageSet.has(input.damageType)) {
       return makeImmuneResult(`Imune a ${input.damageType}`);
     }
-    if (element !== "mundano" && input.immuneElements?.includes(element)) {
+    if (element !== "mundano" && immuneElementSet.has(element)) {
       return makeImmuneResult(`Imune a ${element}`);
     }
     if (!isEmotional && input.isFirearm && rd.imuneArmasDeFogo) {
@@ -164,6 +189,19 @@ export function calculateDamageApplication(input: DamageApplicationInput): Damag
     breakdown.push("Alquebrado: +1 PD");
   }
 
+  // Resistances (D&D 5e style: half damage, rounded down) — bypassed by Perda direta
+  let resistant = false;
+  if (
+    !input.isLoss &&
+    (resistantDamageSet.has(input.damageType) ||
+      (element !== "mundano" && resistantElementSet.has(element)))
+  ) {
+    resistant = true;
+    const beforeRes = working;
+    working = Math.floor(working / 2);
+    breakdown.push(`Resistência (½): ${beforeRes} → ${working}`);
+  }
+
   // Armor Point (Playtest Gamma p. 85: spend 1 PA max to reduce damage by 10)
   let paSpent = 0;
   let paReduction = 0;
@@ -214,6 +252,7 @@ export function calculateDamageApplication(input: DamageApplicationInput): Damag
     paSpent,
     paReduction,
     immune: false,
+    resistant,
     finalDamage,
     tempAbsorbed,
     valueDamage,

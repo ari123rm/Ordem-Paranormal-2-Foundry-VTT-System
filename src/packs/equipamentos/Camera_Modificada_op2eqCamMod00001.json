@@ -2,7 +2,7 @@
   "name": "Câmera Modificada",
   "type": "equipamento",
   "_id": "op2eqCamMod00001",
-  "img": "icons/svg/eye.svg",
+  "img": "icons/commodities/tech/electronics-sensor-eye.webp",
   "system": {
     "description": "<p>Câmera ajustada pela Ordo Realitas com sensores de espectro amplo para registrar manifestações invisíveis a olho nu. Auxilia em testes de investigação fotográfica.</p>",
     "categoria": "ferramenta",

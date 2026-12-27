@@ -2,7 +2,7 @@
   "name": "Pó Revelador",
   "type": "equipamento",
   "_id": "op2eqPoRev000001",
-  "img": "icons/svg/aura.svg",
+  "img": "icons/commodities/materials/bowl-powder-teal.webp",
   "system": {
     "description": "<p>Pó fino e luminescente que adere a rastros sutis, impressões digitais e superfícies alteradas pelo Outro Lado.</p>",
     "categoria": "ferramenta",

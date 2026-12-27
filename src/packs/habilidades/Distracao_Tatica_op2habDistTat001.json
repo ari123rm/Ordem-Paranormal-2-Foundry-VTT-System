@@ -2,7 +2,7 @@
   "name": "Distração Tática",
   "type": "habilidade",
   "_id": "op2habDistTat001",
-  "img": "icons/svg/daze.svg",
+  "img": "icons/magic/sonic/explosion-shock-sound-wave.webp",
   "system": {
     "description": "<p>Cria uma abertura ou ruído súbito para desviar a atenção de um inimigo, deixando-o <strong>Distraído</strong>.</p>",
     "tipo": "ativa",

@@ -2,7 +2,7 @@
   "name": "Granada de Fumaça",
   "type": "equipamento",
   "_id": "op2eqGranFum0001",
-  "img": "icons/svg/aura.svg",
+  "img": "icons/commodities/tech/smoke-bomb-purple.webp",
   "system": {
     "description": "<p>Libera uma densa nuvem de fumaça que garante <strong>ocultação total</strong> na área (-2 passos em ataques contra quem está dentro).</p>",
     "categoria": "ferramenta",

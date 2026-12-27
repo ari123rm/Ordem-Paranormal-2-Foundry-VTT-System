@@ -2,7 +2,7 @@
   "name": "Ocultar-se nas Sombras",
   "type": "habilidade",
   "_id": "op2habOcultSomb1",
-  "img": "icons/svg/invisible.svg",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
   "system": {
     "description": "<p>Você se funde à penumbra do ambiente, recebendo <strong>Ocultação Leve</strong> (-1 passo em ataques contra você).</p>",
     "tipo": "ativa",

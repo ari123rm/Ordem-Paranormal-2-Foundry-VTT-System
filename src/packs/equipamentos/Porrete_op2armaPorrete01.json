@@ -2,7 +2,7 @@
   "name": "Porrete",
   "type": "arma",
   "_id": "op2armaPorrete01",
-  "img": "icons/svg/combat.svg",
+  "img": "icons/weapons/clubs/baton-night-stick-truncheon.webp",
   "system": {
     "description": "<p>Arma de contusão simples e funcional.</p>",
     "treinamento": "simples",

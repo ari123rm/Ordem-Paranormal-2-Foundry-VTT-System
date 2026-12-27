@@ -54,6 +54,10 @@ export interface RdConfig {
   porTipo: Partial<Record<DamageType, number>>;
   excecaoTipos: DamageType[];
   excecaoElementos: ElementType[];
+  imunidadesTipos: DamageType[];
+  imunidadesElementos: ElementType[];
+  resistenciasTipos: DamageType[];
+  resistenciasElementos: ElementType[];
   imuneArmasDeFogo: boolean;
 }
 

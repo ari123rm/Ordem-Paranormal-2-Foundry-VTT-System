@@ -2,7 +2,7 @@
   "name": "Betabloqueador",
   "type": "equipamento",
   "_id": "op2eqBetabloq001",
-  "img": "icons/svg/heal.svg",
+  "img": "icons/tools/medical/medication-pills-bottle.webp",
   "system": {
     "description": "<p>Medicamento que reduz sintomas físicos do pânico e ajuda a conter dano emocional.</p>",
     "categoria": "medicamento",

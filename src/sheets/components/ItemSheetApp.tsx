@@ -120,9 +120,8 @@ const ConditionMultiPicker: React.FC<ConditionMultiPickerProps> = ({
   onChange,
   canEdit
 }) => {
-  const regularConds = CONDITIONS_CATALOG.filter((c) => !c.isTactical && !c.isImmunity);
-  const tacticalConds = CONDITIONS_CATALOG.filter((c) => c.isTactical);
-  const immunityConds = CONDITIONS_CATALOG.filter((c) => c.isImmunity);
+  const regularConds = CONDITIONS_CATALOG.filter((c) => c.category === "condicao");
+  const tacticalConds = CONDITIONS_CATALOG.filter((c) => c.category === "tatica");
 
   const addCond = (id: string) => {
     if (!id || selectedIds.includes(id)) return;
@@ -151,15 +150,8 @@ const ConditionMultiPicker: React.FC<ConditionMultiPickerProps> = ({
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Táticas">
+            <optgroup label="Condições Táticas">
               {tacticalConds.map((c) => (
-                <option key={c.id} value={c.id} disabled={selectedIds.includes(c.id)}>
-                  {c.name}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Imunidades">
-              {immunityConds.map((c) => (
                 <option key={c.id} value={c.id} disabled={selectedIds.includes(c.id)}>
                   {c.name}
                 </option>

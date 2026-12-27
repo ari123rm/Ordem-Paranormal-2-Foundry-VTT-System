@@ -254,6 +254,27 @@
   }
 }
 
+.catBadge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &.catCondicao {
+    background: color-mix(in srgb, var(--op2-warn) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--op2-warn) 45%, transparent);
+    color: var(--op2-warn);
+  }
+
+  &.catTatica {
+    background: rgba(38, 198, 218, 0.14);
+    border: 1px solid rgba(38, 198, 218, 0.45);
+    color: #80deea;
+  }
+}
+
 .durPill {
   padding: 1px 6px;
   border-radius: 999px;
@@ -432,6 +453,68 @@
   font-style: italic;
 }
 
+.catalogSections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.catalogSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--op2-radius-sm, 6px);
+  border: 1px solid var(--op2-border-subtle);
+  border-left-width: 3px;
+  background: color-mix(in srgb, var(--op2-surface-2) 35%, transparent);
+
+  &.secCondicao {
+    border-left-color: var(--op2-warn);
+  }
+
+  &.secTatica {
+    border-left-color: #26c6da;
+    background: rgba(38, 198, 218, 0.04);
+  }
+}
+
+.catalogSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.catalogSectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--op2-text-sec);
+
+  .secCondicao & i {
+    color: var(--op2-warn);
+  }
+
+  .secTatica & i {
+    color: #26c6da;
+  }
+}
+
+.catalogSectionCount {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border-subtle);
+  color: var(--op2-text-sec);
+}
+
 .catalogGrid {
   display: flex;
   flex-wrap: wrap;
@@ -462,6 +545,7 @@
 
   &.isTactical {
     border-style: dashed;
+    border-color: rgba(38, 198, 218, 0.45);
   }
 
   &.isActive {
@@ -470,6 +554,12 @@
     background: color-mix(in srgb, var(--op2-warn) 18%, var(--op2-surface-2));
     color: var(--op2-warn);
     font-weight: 700;
+  }
+
+  &.isTactical.isActive {
+    border-color: #26c6da;
+    background: rgba(38, 198, 218, 0.2);
+    color: #80deea;
   }
 }
 

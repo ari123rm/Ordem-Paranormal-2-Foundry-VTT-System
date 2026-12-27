@@ -2,7 +2,7 @@
   "name": "Compêndio da Ordem",
   "type": "equipamento",
   "_id": "op2eqCompOrdem01",
-  "img": "icons/svg/book.svg",
+  "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
   "system": {
     "description": "<p>Dossiê compilado sobre entidades, rituais, símbolos e ocorrências paranormais catalogadas pela Ordo Realitas. Auxilia em testes de Ocultismo e Aptidão (Erudição).</p>",
     "categoria": "ferramenta",

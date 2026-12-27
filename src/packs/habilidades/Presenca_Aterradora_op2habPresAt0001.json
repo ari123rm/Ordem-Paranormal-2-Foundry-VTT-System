@@ -2,7 +2,7 @@
   "name": "Presença Aterradora",
   "type": "habilidade",
   "_id": "op2habPresAt0001",
-  "img": "icons/svg/terror.svg",
+  "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
   "system": {
     "description": "<p>Uma ameaça paranormal irradia uma aura de pavor absoluto. Seres que possam vê-la sofrem dano emocional e precisam passar em um teste de <strong>Disciplina</strong> para reduzir o dano à metade e evitar receber <strong>Pavor</strong>. Seres com <strong>NEX</strong> igual ou superior ao limite indicado são imunes.</p>",
     "tipo": "ativa",

@@ -2,7 +2,7 @@
   "name": "Proteção Anticorte",
   "type": "protecao",
   "_id": "op2protAnticort1",
-  "img": "icons/svg/shield.svg",
+  "img": "icons/equipment/chest/breastplate-layered-leather-black.webp",
   "system": {
     "description": "<p>Vestimenta reforçada contra lâminas e rasgos. Concede +2 PA e RD 5 contra dano de corte.</p>",
     "treinamento": "taticas",

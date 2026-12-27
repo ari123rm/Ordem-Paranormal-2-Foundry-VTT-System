@@ -2,7 +2,7 @@
   "name": "Máscara Espelhada",
   "type": "equipamento",
   "_id": "op2eqMascEsp0001",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "icons/equipment/head/tech-steel-mask.webp",
   "system": {
     "description": "<p>Máscara refletora eficaz contra entidades cujo poder depende de encarar suas vítimas nos olhos. Usada para interromper uma dessas ações, pode deixar o alvo <strong>paralisado</strong> por 1 rodada.</p>",
     "categoria": "ferramenta",

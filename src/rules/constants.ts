@@ -454,14 +454,32 @@ export const OBJECT_STATS_TABLE: readonly ObjectStatRow[] = [
   { label: "Colossal resistente", dtShort: null, dtLong: 7, rd: 10, pv: 200, examples: "ônibus" }
 ] as const;
 
+export type ConditionCategory = "condicao" | "tatica";
+
+export const CONDITION_CATEGORY_LABELS: Record<
+  ConditionCategory,
+  { label: string; shortLabel: string; description: string }
+> = {
+  condicao: {
+    label: "Condições",
+    shortLabel: "Condição",
+    description: "Estados negativos e penalidades de combate (Playtest Gamma)."
+  },
+  tatica: {
+    label: "Condições Táticas",
+    shortLabel: "Tática",
+    description: "Posturas, cobertura, ocultação e efeitos sustentados."
+  }
+};
+
 export interface ConditionDefinition {
   id: string;
   name: string;
   img: string;
+  category: ConditionCategory;
   effectType?: string;
   description: string;
   isTactical?: boolean;
-  isImmunity?: boolean;
 }
 
 export function collectConditionIds(
@@ -488,6 +506,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "agarrado",
     name: "Agarrado",
     img: "icons/svg/net.svg",
+    category: "condicao",
     effectType: "Movimento",
     description:
       "Não pode usar movimentar-se, sofre -1 passo em ataques e só ataca desarmado ou com armas pequenas."
@@ -496,12 +515,14 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "alquebrado",
     name: "Alquebrado",
     img: "icons/svg/daze.svg",
+    category: "condicao",
     description: "Sempre que perde PD, perde +1 PD."
   },
   {
     id: "atordoado",
     name: "Atordoado",
     img: "icons/svg/stoned.svg",
+    category: "condicao",
     effectType: "Atordoamento",
     description: "Não pode fazer ações."
   },
@@ -509,6 +530,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "caido",
     name: "Caído",
     img: "icons/svg/falling.svg",
+    category: "condicao",
     description:
       "Sofre -1 passo em ataques corpo a corpo. Ataques corpo a corpo contra você recebem +1 passo."
   },
@@ -516,6 +538,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "cego",
     name: "Cego",
     img: "icons/svg/blind.svg",
+    category: "condicao",
     effectType: "Sentidos",
     description: "Sofre -2 passos em testes de ataque, Acrobacia, Atletismo e Percepção."
   },
@@ -523,6 +546,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "confuso",
     name: "Confuso",
     img: "icons/svg/hazard.svg",
+    category: "condicao",
     effectType: "Mental",
     description: "No início de cada rodada, role 1d6 na tabela de ações de Confuso."
   },
@@ -530,24 +554,28 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "debilitado-fisico",
     name: "Debilitado (Físico)",
     img: "icons/svg/downgrade.svg",
+    category: "condicao",
     description: "Reduz Físico em 2 passos."
   },
   {
     id: "debilitado-mente",
     name: "Debilitado (Mente)",
     img: "icons/svg/downgrade.svg",
+    category: "condicao",
     description: "Reduz Mente em 2 passos."
   },
   {
     id: "debilitado-emocao",
     name: "Debilitado (Emoção)",
     img: "icons/svg/downgrade.svg",
+    category: "condicao",
     description: "Reduz Emoção em 2 passos."
   },
   {
     id: "distraido",
     name: "Distraído",
     img: "icons/svg/unconscious.svg",
+    category: "condicao",
     effectType: "Mental",
     description:
       "Não pode fazer ações e sofre -2 passos em Percepção. Anulado por ações hostis ou se perder o foco."
@@ -556,6 +584,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "doente",
     name: "Doente",
     img: "icons/svg/biohazard.svg",
+    category: "condicao",
     effectType: "Metabolismo",
     description: "O efeito varia de acordo com a doença."
   },
@@ -563,6 +592,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "dominado",
     name: "Dominado",
     img: "icons/svg/statue.svg",
+    category: "condicao",
     effectType: "Mental",
     description: "Suas ações são ditadas pela fonte da condição."
   },
@@ -570,24 +600,28 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "enfraquecido-fisico",
     name: "Enfraquecido (Físico)",
     img: "icons/svg/down.svg",
+    category: "condicao",
     description: "Reduz Físico em 1 passo. Acumular novamente torna-se Debilitado (Físico)."
   },
   {
     id: "enfraquecido-mente",
     name: "Enfraquecido (Mente)",
     img: "icons/svg/down.svg",
+    category: "condicao",
     description: "Reduz Mente em 1 passo. Acumular novamente torna-se Debilitado (Mente)."
   },
   {
     id: "enfraquecido-emocao",
     name: "Enfraquecido (Emoção)",
     img: "icons/svg/down.svg",
+    category: "condicao",
     description: "Reduz Emoção em 1 passo. Acumular novamente torna-se Debilitado (Emoção)."
   },
   {
     id: "envenenado",
     name: "Envenenado",
     img: "icons/svg/poison.svg",
+    category: "condicao",
     effectType: "Metabolismo",
     description: "O efeito varia de acordo com o veneno."
   },
@@ -595,6 +629,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "exausto",
     name: "Exausto",
     img: "icons/svg/sleep.svg",
+    category: "condicao",
     effectType: "Metabolismo",
     description:
       "Físico debilitado (-2 passos) e dados de fôlego reduzidos a 0. Fatigado/Exausto novamente = Inconsciente."
@@ -603,6 +638,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "fatigado",
     name: "Fatigado",
     img: "icons/svg/clockwork.svg",
+    category: "condicao",
     effectType: "Metabolismo",
     description:
       "Físico enfraquecido (-1 passo) e -2 dados de fôlego. Fatigado novamente = Exausto."
@@ -611,24 +647,28 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "fustigado",
     name: "Fustigado",
     img: "icons/svg/fire.svg",
+    category: "condicao",
     description: "No fim de cada rodada, sofre 1d6 pontos de dano (ou o dano definido pela fonte)."
   },
   {
     id: "inconsciente",
     name: "Inconsciente",
     img: "icons/svg/skull.svg",
+    category: "condicao",
     description: "Fica caído, indefeso e não pode fazer ações. Acorda ao recuperar 1 PV."
   },
   {
     id: "indefeso",
     name: "Indefeso",
     img: "icons/svg/target.svg",
+    category: "condicao",
     description: "Ataques contra o personagem recebem +d10."
   },
   {
     id: "influenciado",
     name: "Influenciado",
     img: "icons/svg/angel.svg",
+    category: "condicao",
     effectType: "Mental",
     description: "Disposição melhora em duas categorias contra a fonte da condição."
   },
@@ -636,12 +676,14 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "invisivel",
     name: "Invisível",
     img: "icons/svg/invisible.svg",
+    category: "condicao",
     description: "Outros seres sofrem -2 passos em testes de ataque e Percepção contra você."
   },
   {
     id: "lento",
     name: "Lento",
     img: "icons/svg/anchor.svg",
+    category: "condicao",
     effectType: "Movimento",
     description: "Sofre -2 passos em testes de Acrobacia, Atletismo e Luta."
   },
@@ -649,6 +691,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "moribundo",
     name: "Moribundo",
     img: "icons/svg/blood.svg",
+    category: "condicao",
     description:
       "Não pode agir; no fim de cada rodada (exceto a que entrou), faz novo teste de lesão."
   },
@@ -656,6 +699,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "ofuscado",
     name: "Ofuscado",
     img: "icons/svg/sun.svg",
+    category: "condicao",
     effectType: "Sentidos",
     description: "Sofre -1 passo em testes de ataque e Percepção."
   },
@@ -663,6 +707,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "paralisado",
     name: "Paralisado",
     img: "icons/svg/frozen.svg",
+    category: "condicao",
     effectType: "Movimento",
     description: "Fica indefeso e só pode realizar ações puramente mentais."
   },
@@ -670,14 +715,16 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "surdo",
     name: "Surdo",
     img: "icons/svg/deaf.svg",
+    category: "condicao",
     effectType: "Sentidos",
     description: "Sofre -2 passos em testes de Percepção."
   },
-  // Marcadores táticos de combate (Playtest Gamma p. 66, 68-69)
+  // Condições táticas de combate (Playtest Gamma p. 66, 68-69)
   {
     id: "mirando",
     name: "Mirando",
     img: "icons/svg/eye.svg",
+    category: "tatica",
     description: "Na próxima rodada, recebe +d6 em ataques à distância contra o alvo mirado.",
     isTactical: true
   },
@@ -685,6 +732,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "defendendo",
     name: "Defendendo-se",
     img: "icons/svg/shield.svg",
+    category: "tatica",
     description: "Até o fim da rodada, pode testar Acrobacia+d6 (ou Luta+d6 corpo a corpo) oposto.",
     isTactical: true
   },
@@ -692,6 +740,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "fintado",
     name: "Vantagem de Finta",
     img: "icons/svg/combat.svg",
+    category: "tatica",
     description: "Recebe +2 passos no próximo ataque contra o alvo fintado.",
     isTactical: true
   },
@@ -699,6 +748,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "cobertura-leve",
     name: "Cobertura Leve",
     img: "icons/svg/castle.svg",
+    category: "tatica",
     description: "A DT para atingi-lo aumenta em +3.",
     isTactical: true
   },
@@ -706,6 +756,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "cobertura-total",
     name: "Cobertura Total",
     img: "icons/svg/door-closed.svg",
+    category: "tatica",
     description: "Não pode ser alvo de ataques.",
     isTactical: true
   },
@@ -713,6 +764,7 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "ocultacao-leve",
     name: "Ocultação Leve",
     img: "icons/svg/aura.svg",
+    category: "tatica",
     description: "Inimigos sofrem -1 passo em ataques contra você.",
     isTactical: true
   },
@@ -720,154 +772,19 @@ export const CONDITIONS_CATALOG: readonly ConditionDefinition[] = [
     id: "ocultacao-total",
     name: "Ocultação Total",
     img: "icons/svg/mystery-man.svg",
+    category: "tatica",
     description: "Inimigos sofrem -2 passos em ataques contra você.",
     isTactical: true
   },
   {
     id: "sustentando",
     name: "Sustentando",
-    img: "icons/magic/lightning/orb-ball-purple.webp",
+    img: "icons/svg/regen.svg",
+    category: "tatica",
     effectType: "Sustentação",
     description:
       "Mantém um efeito sustentado ativo (máximo 1 por vez). No início de cada rodada, deve gastar 1 PV ou 1 PD (conforme o efeito) como ação livre para mantê-lo, ou o efeito termina. Termina automaticamente ao morrer.",
     isTactical: true
-  },
-  // Imunidades por tipo de dano (mundano/geral) e elemento paranormal
-  {
-    id: "imune-dano-absorcao",
-    name: "Imune: Absorção",
-    img: "icons/magic/life/heart-area-circle-red-green.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Absorção (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-corte",
-    name: "Imune: Corte",
-    img: "icons/skills/melee/shield-block-gray-orange.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Corte (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-eletricidade",
-    name: "Imune: Eletricidade",
-    img: "icons/magic/lightning/barrier-shield-crackling-orb-pink.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Eletricidade (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-emocional",
-    name: "Imune: Emocional",
-    img: "icons/magic/defensive/shield-barrier-flaming-diamond-purple-orange.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano Emocional / PD (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-fogo",
-    name: "Imune: Fogo",
-    img: "icons/magic/fire/barrier-shield-explosion-yellow.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Fogo (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-frio",
-    name: "Imune: Frio",
-    img: "icons/magic/water/barrier-ice-shield.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Frio (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-hemorragia",
-    name: "Imune: Hemorragia",
-    img: "icons/magic/unholy/projectile-helix-blood-red.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Hemorragia (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-impacto",
-    name: "Imune: Impacto",
-    img: "icons/magic/defensive/shield-barrier-glowing-triangle-blue-yellow.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Impacto (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-perfuracao",
-    name: "Imune: Perfuração",
-    img: "icons/skills/melee/shield-block-bash-blue.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Perfuração (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-quimico",
-    name: "Imune: Químico",
-    img: "icons/consumables/potions/bottle-bulb-corked-green.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano Químico (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-dano-radiacao",
-    name: "Imune: Radiação",
-    img: "icons/magic/light/beam-rays-yellow-blue-large.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano de Radiação (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-elem-sangue",
-    name: "Imune: Sangue",
-    img: "icons/magic/unholy/projectile-helix-blood-red.webp",
-    effectType: "Imunidade Paranormal",
-    description: "Imune a dano do elemento Sangue (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-elem-morte",
-    name: "Imune: Morte",
-    img: "icons/magic/death/skull-trio-badge-purple.webp",
-    effectType: "Imunidade Paranormal",
-    description: "Imune a dano do elemento Morte (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-elem-conhecimento",
-    name: "Imune: Conhecimento",
-    img: "icons/magic/symbols/star-solid-gold.webp",
-    effectType: "Imunidade Paranormal",
-    description: "Imune a dano do elemento Conhecimento (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-elem-energia",
-    name: "Imune: Energia",
-    img: "icons/magic/lightning/orb-ball-purple.webp",
-    effectType: "Imunidade Paranormal",
-    description: "Imune a dano do elemento Energia (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-elem-medo",
-    name: "Imune: Medo",
-    img: "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
-    effectType: "Imunidade Paranormal",
-    description: "Imune a dano do elemento Medo (exceto perda direta).",
-    isImmunity: true
-  },
-  {
-    id: "imune-armas-de-fogo",
-    name: "Imune: Armas de Fogo",
-    img: "icons/magic/defensive/shield-barrier-deflect-gold.webp",
-    effectType: "Imunidade",
-    description: "Imune a dano causado por armas de fogo (exceto perda direta).",
-    isImmunity: true
   }
 ] as const;
 

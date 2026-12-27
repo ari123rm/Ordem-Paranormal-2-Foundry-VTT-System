@@ -2,7 +2,7 @@
   "name": "Ação de Algoz (Perseguição)",
   "type": "habilidade",
   "_id": "op2habAlgoz00001",
-  "img": "icons/svg/eye.svg",
+  "img": "icons/creatures/eyes/humanoid-single-red-brown.webp",
   "system": {
     "description": "<p>Durante uma cena de perseguição, role <strong>1d10</strong> na tabela genérica de <strong>Ações do Algoz</strong> para determinar o comportamento da ameaça caçando os agentes.</p>",
     "tipo": "ativa",

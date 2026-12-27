@@ -13,11 +13,13 @@ import { rollLesaoTest, rollTraumaTest, rollWeaponAttack } from "../../../automa
 import { COMBAT_ACTIONS_CATALOG, type CombatActionDef } from "./combat-actions";
 import { ActionModalDialog } from "./ActionModalDialog";
 import { ActivityPickerDialog } from "./ActivityPickerDialog";
+import { DefensesCard } from "../shared/DefensesCard";
 import {
   getActorSystem,
   getItemSystem,
   type Op2ActorLike,
-  type Op2ItemLike
+  type Op2ItemLike,
+  type RdConfig
 } from "../../../types/models";
 
 interface CombatTabProps {
@@ -66,6 +68,10 @@ export const CombatTab: React.FC<CombatTabProps> = ({ actor, updateField, isEdit
     } else if (target?.kind === "max-pd-delta" && target.amount) {
       void updateField("pd.max", Math.max(1, sys.pd.max - target.amount));
     }
+  };
+
+  const handleUpdateRd = (patch: Partial<RdConfig>) => {
+    void updateField("rd", { ...(sys.rd ?? {}), ...patch });
   };
 
   const renderActionRow = (action: CombatActionDef) => {
@@ -235,6 +241,14 @@ export const CombatTab: React.FC<CombatTabProps> = ({ actor, updateField, isEdit
           ))}
         </div>
       )}
+
+      {/* DEFESAS, RESISTÊNCIAS & IMUNIDADES (ESTILO D&D 5e) */}
+      <DefensesCard
+        rd={sys.rd}
+        isEditMode={isEditMode}
+        compactEmpty
+        onUpdateRd={handleUpdateRd}
+      />
 
       {/* ARMAS */}
       <section className={styles.card} aria-label="Armas">

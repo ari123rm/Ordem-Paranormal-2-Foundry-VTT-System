@@ -2,7 +2,7 @@
   "name": "Primeiros Socorros",
   "type": "habilidade",
   "_id": "op2habPrimSoc001",
-  "img": "icons/svg/heal.svg",
+  "img": "icons/tools/medical/bandages-gauze.webp",
   "system": {
     "description": "<p>Você realiza cuidados emergenciais em um aliado adjacente, recuperando <strong>1d6 PV</strong>.</p>",
     "tipo": "ativa",

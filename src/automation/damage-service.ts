@@ -89,9 +89,22 @@ export async function applyDamageToActor(
     imuneArmasDeFogo: Boolean(baseRd.imuneArmasDeFogo || statuses.has("imune-armas-de-fogo"))
   };
 
-  const immuneDamageTypes = DAMAGE_TYPES.filter((dt) => statuses.has(`imune-dano-${dt}`));
-  const immuneElements = ELEMENTS.filter(
-    (el) => el !== "mundano" && statuses.has(`imune-elem-${el}`)
+  // Merge actor-level D&D-style defenses with harmless legacy status fallback for unmigrated actors
+  const immuneDamageTypes = Array.from(
+    new Set<DamageType>([
+      ...(baseRd.imunidadesTipos ?? []),
+      ...DAMAGE_TYPES.filter((dt) => statuses.has(`imune-dano-${dt}`))
+    ])
+  );
+  const immuneElements = Array.from(
+    new Set<ElementType>([
+      ...(baseRd.imunidadesElementos ?? []),
+      ...ELEMENTS.filter((el) => el !== "mundano" && statuses.has(`imune-elem-${el}`))
+    ])
+  );
+  const resistantDamageTypes = Array.from(new Set<DamageType>(baseRd.resistenciasTipos ?? []));
+  const resistantElements = Array.from(
+    new Set<ElementType>((baseRd.resistenciasElementos ?? []).filter((el) => el !== "mundano"))
   );
 
   const result = calculateDamageApplication({
@@ -107,6 +120,8 @@ export async function applyDamageToActor(
     rd: effectiveRd,
     immuneDamageTypes,
     immuneElements,
+    resistantDamageTypes,
+    resistantElements,
     targetResource: {
       value: resource.value,
       max: resource.max,
@@ -146,7 +161,12 @@ export async function applyDamageToActor(
   } else {
     const color = isEmotional ? "#ce93d8" : "#ff5252";
     const paTag = result.paSpent > 0 ? " (PA)" : "";
-    showScrollingText(actor, `-${result.finalDamage} ${resourceKey.toUpperCase()}${paTag}`, color);
+    const resTag = result.resistant ? " (½)" : "";
+    showScrollingText(
+      actor,
+      `-${result.finalDamage} ${resourceKey.toUpperCase()}${resTag}${paTag}`,
+      color
+    );
     void playHitFlash(actor, options.element ?? "mundano", false);
   }
 

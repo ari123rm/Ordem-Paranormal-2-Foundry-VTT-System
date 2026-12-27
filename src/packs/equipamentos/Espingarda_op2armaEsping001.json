@@ -2,7 +2,7 @@
   "name": "Espingarda",
   "type": "arma",
   "_id": "op2armaEsping001",
-  "img": "icons/svg/target.svg",
+  "img": "icons/weapons/guns/shotgun-pump.webp",
   "system": {
     "description": "<p>Arma de fogo devastadora em curto alcance. Em crítico, causa +1d6 de dano (Cruel).</p>",
     "treinamento": "taticas",

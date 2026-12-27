@@ -2,7 +2,7 @@
   "name": "Armadilha de Presas Rubras",
   "type": "equipamento",
   "_id": "op2eqArmPresas01",
-  "img": "icons/svg/trap.svg",
+  "img": "icons/environment/traps/trap-jaw-steel.webp",
   "system": {
     "description": "<p>Armadilha brutal vinculada ao elemento <strong>Sangue</strong>. Ao ser acionada, perfura e prende o alvo, deixando-o <strong>agarrado</strong>.</p>",
     "categoria": "paranormal",
