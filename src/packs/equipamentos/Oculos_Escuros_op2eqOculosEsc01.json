@@ -2,7 +2,7 @@
   "name": "Óculos Escuros",
   "type": "equipamento",
   "_id": "op2eqOculosEsc01",
-  "img": "icons/svg/blind.svg",
+  "img": "icons/equipment/head/glasses-sun-aviator.webp",
   "system": {
     "description": "<p>Protege a visão contra clarões e reduz o contato visual direto (concede +1 passo em testes contra habilidades que exigem encarar os olhos, como Sentenciar).</p>",
     "categoria": "geral",

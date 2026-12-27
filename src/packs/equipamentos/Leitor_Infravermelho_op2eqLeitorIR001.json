@@ -2,7 +2,7 @@
   "name": "Leitor Infravermelho",
   "type": "equipamento",
   "_id": "op2eqLeitorIR001",
-  "img": "icons/svg/radiation.svg",
+  "img": "icons/equipment/head/goggles-tech.webp",
   "system": {
     "description": "<p>Visor portátil que detecta assinaturas térmicas através de escuridão, fumaça e obstáculos leves.</p>",
     "categoria": "ferramenta",

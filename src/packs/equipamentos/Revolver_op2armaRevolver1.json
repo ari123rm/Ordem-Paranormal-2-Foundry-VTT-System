@@ -2,7 +2,7 @@
   "name": "Revólver",
   "type": "arma",
   "_id": "op2armaRevolver1",
-  "img": "icons/svg/target.svg",
+  "img": "icons/weapons/guns/pistol-revolver-steel.webp",
   "system": {
     "description": "<p>Arma de fogo simples de curto/longo alcance.</p>",
     "treinamento": "simples",

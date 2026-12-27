@@ -2,7 +2,7 @@
   "name": "Fio Espiralado",
   "type": "equipamento",
   "_id": "op2eqFioEspir001",
-  "img": "icons/svg/net.svg",
+  "img": "icons/commodities/tech/wire-spool-steel.webp",
   "system": {
     "description": "<p>Arame resistente enrolado em espiral para contenção rápida de alvos. Pode ser aplicado em cena ou combate para deixar o alvo <strong>agarrado</strong>.</p>",
     "categoria": "ferramenta",

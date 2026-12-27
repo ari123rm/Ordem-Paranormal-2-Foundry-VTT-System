@@ -2,7 +2,7 @@
   "name": "Lanterna de Estouro Ultravioleta",
   "type": "equipamento",
   "_id": "op2eqLantUV00001",
-  "img": "icons/svg/sun.svg",
+  "img": "icons/sundries/lights/flash-light.webp",
   "system": {
     "description": "<p>Lanterna de alta intensidade capaz de emitir um clarão ultravioleta que revela vestígios ocultos e pode deixar alvos <strong>ofuscados</strong>.</p>",
     "categoria": "ferramenta",

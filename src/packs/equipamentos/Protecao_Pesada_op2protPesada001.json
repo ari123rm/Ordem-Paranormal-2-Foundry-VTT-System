@@ -2,7 +2,7 @@
   "name": "Proteção Pesada",
   "type": "protecao",
   "_id": "op2protPesada001",
-  "img": "icons/svg/castle.svg",
+  "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
   "system": {
     "description": "<p>Blindagem completa para operações extremas. Concede +4 PA e RD 4 geral.</p>",
     "treinamento": "pesadas",

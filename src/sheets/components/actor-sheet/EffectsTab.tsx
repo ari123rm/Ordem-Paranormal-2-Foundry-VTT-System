@@ -4,9 +4,12 @@ import {
   ATTRIBUTES,
   ATTRIBUTE_LABELS,
   CONDITIONS_CATALOG,
+  CONDITION_CATEGORY_LABELS,
+  CONDITION_MAP,
   PATAMAR_LABELS,
   SYSTEM_ID,
   formatDuracaoLabel,
+  type ConditionDefinition,
   type DuracaoTipo,
   type Patamar
 } from "../../../rules/constants";
@@ -23,7 +26,7 @@ interface EffectsTabProps {
   isEditMode: boolean;
 }
 
-type CatalogFilter = "todas" | "condicoes" | "taticas" | "imunidades";
+type CatalogFilter = "todas" | "condicoes" | "taticas";
 
 type EffectEntry = ReturnType<Op2ActorLike["effects"]["values"]> extends IterableIterator<infer T> ? T : never;
 
@@ -98,16 +101,55 @@ export const EffectsTab: React.FC<EffectsTabProps> = ({ actor, isEditMode }) => 
   };
 
   const normalizedQuery = search.trim().toLocaleLowerCase("pt-BR");
-  const filteredCatalog = CONDITIONS_CATALOG.filter((cond) => {
-    if (filter === "condicoes" && (cond.isTactical || cond.isImmunity)) return false;
-    if (filter === "taticas" && !cond.isTactical) return false;
-    if (filter === "imunidades" && !cond.isImmunity) return false;
+  const matchesQuery = (cond: ConditionDefinition) => {
     if (!normalizedQuery) return true;
     return (
       cond.name.toLocaleLowerCase("pt-BR").includes(normalizedQuery) ||
       cond.description.toLocaleLowerCase("pt-BR").includes(normalizedQuery)
     );
-  });
+  };
+  const regularConds = CONDITIONS_CATALOG.filter((c) => c.category === "condicao" && matchesQuery(c));
+  const tacticalConds = CONDITIONS_CATALOG.filter((c) => c.category === "tatica" && matchesQuery(c));
+  const showRegular = filter === "todas" || filter === "condicoes";
+  const showTactical = filter === "todas" || filter === "taticas";
+  const totalMatches = (showRegular ? regularConds.length : 0) + (showTactical ? tacticalConds.length : 0);
+
+  const renderCatalogSection = (
+    cat: "condicao" | "tatica",
+    icon: string,
+    items: ConditionDefinition[]
+  ) => {
+    if (items.length === 0) return null;
+    const meta = CONDITION_CATEGORY_LABELS[cat];
+    return (
+      <div className={`${styles.catalogSection} ${cat === "tatica" ? styles.secTatica : styles.secCondicao}`}>
+        <div className={styles.catalogSectionHeader}>
+          <span className={styles.catalogSectionTitle}>
+            <i className={`fas ${icon}`} aria-hidden="true"></i> {meta.label}
+          </span>
+          <span className={styles.catalogSectionCount}>{items.length}</span>
+        </div>
+        <div className={styles.catalogGrid}>
+          {items.map((cond) => {
+            const isActive = activeStatuses.has(cond.id);
+            return (
+              <button
+                key={cond.id}
+                type="button"
+                className={`${styles.condBtn} ${isActive ? styles.isActive : ""} ${cond.category === "tatica" ? styles.isTactical : ""}`}
+                onClick={() => void toggleCondition(actor, cond.id)}
+                title={cond.description}
+                aria-pressed={isActive}
+              >
+                <img src={cond.img} alt="" className={styles.condIcon} />
+                <span className={styles.condLabel}>{cond.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
 
   const renderEffectGroup = (title: string, icon: string, list: EffectEntry[], tone: "temp" | "active" | "disabled") => {
     if (list.length === 0) return null;
@@ -123,6 +165,14 @@ export const EffectsTab: React.FC<EffectsTabProps> = ({ actor, isEditMode }) => 
               .replace(/<[^>]+>/g, "")
               .trim();
             const durLabel = formatDurationLabel(effect);
+            let cat: "condicao" | "tatica" | null = null;
+            for (const s of effect.statuses ?? []) {
+              const def = CONDITION_MAP[String(s)];
+              if (def) {
+                cat = def.category;
+                break;
+              }
+            }
             return (
               <div
                 key={effect.id}
@@ -136,6 +186,13 @@ export const EffectsTab: React.FC<EffectsTabProps> = ({ actor, isEditMode }) => 
                 <div className={styles.effectInfo}>
                   <div className={styles.effectTitleLine}>
                     <strong>{effect.name}</strong>
+                    {cat && (
+                      <span
+                        className={`${styles.catBadge} ${cat === "tatica" ? styles.catTatica : styles.catCondicao}`}
+                      >
+                        {CONDITION_CATEGORY_LABELS[cat].shortLabel}
+                      </span>
+                    )}
                     {durLabel && <span className={styles.durPill}>{durLabel}</span>}
                   </div>
                   {desc && <span className={styles.effectDesc}>{desc}</span>}
@@ -290,8 +347,7 @@ export const EffectsTab: React.FC<EffectsTabProps> = ({ actor, isEditMode }) => 
                 [
                   ["todas", "Todas"],
                   ["condicoes", "Condições"],
-                  ["taticas", "Táticas"],
-                  ["imunidades", "Imunidades"]
+                  ["taticas", "Condições Táticas"]
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -307,26 +363,12 @@ export const EffectsTab: React.FC<EffectsTabProps> = ({ actor, isEditMode }) => 
             </div>
           </div>
 
-          {filteredCatalog.length === 0 ? (
+          {totalMatches === 0 ? (
             <p className={styles.noMatch}>Nenhuma condição encontrada para &ldquo;{search}&rdquo;.</p>
           ) : (
-            <div className={styles.catalogGrid}>
-              {filteredCatalog.map((cond) => {
-                const isActive = activeStatuses.has(cond.id);
-                return (
-                  <button
-                    key={cond.id}
-                    type="button"
-                    className={`${styles.condBtn} ${isActive ? styles.isActive : ""} ${cond.isTactical ? styles.isTactical : ""}`}
-                    onClick={() => void toggleCondition(actor, cond.id)}
-                    title={cond.description}
-                    aria-pressed={isActive}
-                  >
-                    <img src={cond.img} alt="" className={styles.condIcon} />
-                    <span className={styles.condLabel}>{cond.name}</span>
-                  </button>
-                );
-              })}
+            <div className={styles.catalogSections}>
+              {showRegular && renderCatalogSection("condicao", "fa-exclamation-circle", regularConds)}
+              {showTactical && renderCatalogSection("tatica", "fa-chess-knight", tacticalConds)}
             </div>
           )}
         </div>

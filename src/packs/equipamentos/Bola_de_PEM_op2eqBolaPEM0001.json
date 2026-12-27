@@ -2,7 +2,7 @@
   "name": "Bola de PEM",
   "type": "equipamento",
   "_id": "op2eqBolaPEM0001",
-  "img": "icons/svg/lightning.svg",
+  "img": "icons/weapons/thrown/grenade-tech-stun-cannister.webp",
   "system": {
     "description": "<p>Dispositivo de pulso eletromagnético que desabilita equipamentos eletrônicos e pode <strong>atordoar</strong> alvos tecnológicos (ineficaz contra entidades puramente folclóricas como Krampus).</p>",
     "categoria": "ferramenta",

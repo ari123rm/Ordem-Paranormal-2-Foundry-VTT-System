@@ -2,7 +2,7 @@
   "name": "Cobertura Improvisada",
   "type": "habilidade",
   "_id": "op2habCobImpr001",
-  "img": "icons/svg/castle.svg",
+  "img": "icons/magic/defensive/armor-shield-barrier-steel.webp",
   "system": {
     "description": "<p>Você usa o cenário ao redor para se proteger rapidamente, recebendo <strong>Cobertura Leve</strong> (+3 na DT para atingi-lo).</p>",
     "tipo": "ativa",

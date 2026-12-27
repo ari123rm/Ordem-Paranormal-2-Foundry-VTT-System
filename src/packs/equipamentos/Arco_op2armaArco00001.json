@@ -2,7 +2,7 @@
   "name": "Arco",
   "type": "arma",
   "_id": "op2armaArco00001",
-  "img": "icons/svg/combat.svg",
+  "img": "icons/weapons/bows/bow-recurve-black.webp",
   "system": {
     "description": "<p>Arma histórica silenciosa de longo alcance. Usa flechas.</p>",
     "treinamento": "historicas",

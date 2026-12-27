@@ -2,7 +2,7 @@
   "name": "Espada",
   "type": "arma",
   "_id": "op2armaEspada001",
-  "img": "icons/svg/sword.svg",
+  "img": "icons/weapons/swords/greatsword-crossguard-steel.webp",
   "system": {
     "description": "<p>Arma histórica adaptável (uma ou duas mãos).</p>",
     "treinamento": "historicas",

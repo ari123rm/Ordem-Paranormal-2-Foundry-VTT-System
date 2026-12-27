@@ -2,7 +2,7 @@
   "name": "Proteção de Choque",
   "type": "protecao",
   "_id": "op2protChoque001",
-  "img": "icons/svg/shield.svg",
+  "img": "icons/equipment/chest/breastplate-collared-steel.webp",
   "system": {
     "description": "<p>Equipamento acolchoado com placas de absorção. Concede +2 PA e RD 5 contra dano de impacto.</p>",
     "treinamento": "taticas",

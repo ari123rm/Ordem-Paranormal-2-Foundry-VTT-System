@@ -2,7 +2,7 @@
   "name": "Termômetro Diferencial",
   "type": "equipamento",
   "_id": "op2eqTermoDif001",
-  "img": "icons/svg/hazard.svg",
+  "img": "icons/commodities/tech/electronics-tech-sensor-orange-teal.webp",
   "system": {
     "description": "<p>Sensor de alta precisão que registra quedas ou picos bruscos de temperatura típicos de manifestações de Morte e Frio paranormal.</p>",
     "categoria": "ferramenta",

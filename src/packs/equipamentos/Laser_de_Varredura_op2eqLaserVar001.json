@@ -2,7 +2,7 @@
   "name": "Laser de Varredura",
   "type": "equipamento",
   "_id": "op2eqLaserVar001",
-  "img": "icons/svg/target.svg",
+  "img": "icons/commodities/tech/electronics-tech-sensor-red.webp",
   "system": {
     "description": "<p>Emissor de feixes finos que mapeia ambientes em três dimensões, destacando anomalias estruturais, passagens ocultas e distorções espaciais.</p>",
     "categoria": "ferramenta",

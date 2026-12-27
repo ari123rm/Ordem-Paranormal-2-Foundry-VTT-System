@@ -170,6 +170,18 @@ function defineSchema() {
       excecaoElementos: new fields.ArrayField(new fields.StringField({ nullable: false }), {
         initial: []
       }),
+      imunidadesTipos: new fields.ArrayField(new fields.StringField({ nullable: false }), {
+        initial: []
+      }),
+      imunidadesElementos: new fields.ArrayField(new fields.StringField({ nullable: false }), {
+        initial: []
+      }),
+      resistenciasTipos: new fields.ArrayField(new fields.StringField({ nullable: false }), {
+        initial: []
+      }),
+      resistenciasElementos: new fields.ArrayField(new fields.StringField({ nullable: false }), {
+        initial: []
+      }),
       imuneArmasDeFogo: new fields.BooleanField({ required: true, nullable: false, initial: false })
     }),
     lesaoCount: new fields.NumberField({

@@ -2,7 +2,7 @@
   "name": "Kit Médico",
   "type": "equipamento",
   "_id": "op2eqKitMedico01",
-  "img": "icons/tools/scribal/ink-quill-red.webp",
+  "img": "icons/tools/medical/medkit-white-red.webp",
   "system": {
     "description": "<p>Medicamento consumível. Gaste uma ação para recuperar 2d4 PV.</p>",
     "categoria": "medicamento",

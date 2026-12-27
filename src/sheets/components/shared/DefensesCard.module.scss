@@ -1,0 +1,259 @@
+.defensesCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--op2-surface-1);
+  border: 1px solid var(--op2-border-subtle);
+  border-radius: var(--op2-radius, 8px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--op2-text-sec);
+
+  i {
+    color: var(--theme-color);
+  }
+}
+
+.rdPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--op2-surface-2);
+  border: 1px solid var(--op2-border);
+  font-size: 0.74rem;
+  color: var(--op2-text-main);
+
+  strong {
+    font-weight: 800;
+  }
+}
+
+.emptyMsg {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--op2-text-sec);
+  font-style: italic;
+}
+
+.readGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.defenseGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.groupLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 118px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--op2-text-sec);
+
+  &.lblImmunity {
+    color: #ef5350;
+  }
+
+  &.lblResistance {
+    color: #4dd0e1;
+  }
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.immunityBadge,
+.resistanceBadge,
+.excBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.immunityBadge {
+  background: rgba(239, 83, 80, 0.16);
+  border: 1px solid rgba(239, 83, 80, 0.48);
+  color: #ff8a80;
+}
+
+.resistanceBadge {
+  background: rgba(38, 198, 218, 0.14);
+  border: 1px solid rgba(38, 198, 218, 0.45);
+  color: #80deea;
+}
+
+.excBadge {
+  background: rgba(255, 167, 38, 0.14);
+  border: 1px solid rgba(255, 167, 38, 0.42);
+  color: #ffcc80;
+}
+
+/* EDIT MODE */
+.editBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.topControls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.inlineLbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--op2-text-main);
+}
+
+.rdInput {
+  width: 64px !important;
+  height: 28px !important;
+  padding: 0 0.4rem !important;
+  text-align: center;
+  font-weight: 700;
+  border-radius: var(--op2-radius-sm, 6px) !important;
+  border: 1px solid var(--op2-border) !important;
+  background: var(--op2-surface-2) !important;
+  color: var(--op2-text-main) !important;
+  box-shadow: none !important;
+}
+
+.editSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.55rem 0.65rem;
+  background: color-mix(in srgb, var(--op2-surface-2) 55%, var(--op2-bg-main));
+  border: 1px solid var(--op2-border-subtle);
+  border-left-width: 3px;
+  border-radius: var(--op2-radius-sm, 6px);
+
+  &.secImmunity {
+    border-left-color: #ef5350;
+  }
+
+  &.secResistance {
+    border-left-color: #26c6da;
+  }
+
+  &.secException {
+    border-left-color: #ffa726;
+  }
+}
+
+.editSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--op2-text-main);
+  }
+
+  span {
+    font-size: 0.69rem;
+    color: var(--op2-text-sec);
+  }
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.toggleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0.2rem 0.5rem !important;
+  border-radius: 999px;
+  border: 1px solid var(--op2-border-subtle);
+  background: var(--op2-surface-2);
+  color: var(--op2-text-sec);
+  font-family: var(--op2-font-ui, sans-serif);
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+
+  &:hover {
+    color: var(--op2-text-main);
+    border-color: var(--op2-border);
+  }
+
+  &.chipImmunity.isSelected {
+    border-color: #ef5350;
+    background: rgba(239, 83, 80, 0.22);
+    color: #ff8a80;
+  }
+
+  &.chipResistance.isSelected {
+    border-color: #26c6da;
+    background: rgba(38, 198, 218, 0.2);
+    color: #80deea;
+  }
+
+  &.chipException.isSelected {
+    border-color: #ffa726;
+    background: rgba(255, 167, 38, 0.2);
+    color: #ffcc80;
+  }
+}

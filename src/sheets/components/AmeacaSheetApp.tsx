@@ -45,11 +45,13 @@ import {
 import { createUpdateData, formatCosts, useItem } from "./actor-sheet/utils";
 import { EffectsList } from "./actor-sheet/EffectsList";
 import { EnrichedHtml } from "./actor-sheet/EnrichedHtml";
+import { DefensesCard } from "./shared/DefensesCard";
 import {
   getActorSystem,
   getItemSystem,
   type Op2ActorLike,
   type Op2ItemLike,
+  type RdConfig,
   type ThreatAction,
   type ThreatPhase
 } from "../../types/models";
@@ -94,14 +96,6 @@ export const AmeacaSheetApp: React.FC<{ actor: Op2ActorLike }> = ({ actor }) => 
   const acoes: ThreatAction[] = sys.acoes ?? [];
   const embeddedItems = Array.from(actor.items.values()).filter((i) =>
     ["habilidade", "arma", "equipamento"].includes(i.type)
-  );
-  const activeStatuses = new Set<string>();
-  for (const effect of actor.effects.values()) {
-    if (effect.disabled) continue;
-    for (const s of effect.statuses ?? []) activeStatuses.add(String(s));
-  }
-  const activeImmunities = CONDITIONS_CATALOG.filter(
-    (c) => c.isImmunity && activeStatuses.has(c.id)
   );
   const activeEffectsCount = Array.from(actor.effects.values()).filter((e) => !e.disabled).length;
 
@@ -177,10 +171,8 @@ export const AmeacaSheetApp: React.FC<{ actor: Op2ActorLike }> = ({ actor }) => 
     if (removed && expandedActionId === removed.id) setExpandedActionId(null);
   };
 
-  const toggleException = (listKey: "excecaoTipos" | "excecaoElementos", val: string) => {
-    const cur = [...((sys.rd?.[listKey] as string[]) ?? [])];
-    const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val];
-    void updateField(`rd.${listKey}`, next);
+  const handleUpdateRd = (patch: Partial<RdConfig>) => {
+    void updateField("rd", { ...(sys.rd ?? {}), ...patch });
   };
 
   const createEmbeddedItem = (type: "habilidade" | "arma", name: string) => {
@@ -694,91 +686,11 @@ export const AmeacaSheetApp: React.FC<{ actor: Op2ActorLike }> = ({ actor }) => 
               )}
             </section>
 
-            <section className={styles.card}>
-              <h3 className={styles.cardTitle}>Defesas, RD &amp; Imunidades</h3>
-              <div className={styles.defenseRow}>
-                {isEditMode ? (
-                  <label className={styles.inlineLbl}>
-                    RD Geral:
-                    <input
-                      type="number"
-                      min={0}
-                      className={styles.headerInputSm}
-                      value={sys.rd.geral}
-                      onChange={(e) => void updateField("rd.geral", Number(e.target.value))}
-                    />
-                  </label>
-                ) : (
-                  <span className={styles.metaPill}>
-                    RD Geral: <strong>{sys.rd.geral}</strong>
-                  </span>
-                )}
-
-                {activeImmunities.map((im) => (
-                  <span key={im.id} className={styles.immunityBadge} title={im.description}>
-                    <img src={im.img} alt="" />
-                    {im.name}
-                  </span>
-                ))}
-
-                {!isEditMode &&
-                  (sys.rd.excecaoTipos ?? []).map((dt) => (
-                    <span key={dt} className={styles.excBadge}>
-                      RD ignorada: {DAMAGE_TYPE_LABELS[dt as DamageType] ?? dt}
-                    </span>
-                  ))}
-                {!isEditMode &&
-                  (sys.rd.excecaoElementos ?? []).map((el) => (
-                    <span key={el} className={styles.excBadge}>
-                      RD ignorada: {ELEMENT_LABELS[el as ElementType] ?? el}
-                    </span>
-                  ))}
-              </div>
-
-              {isEditMode && (
-                <>
-                  <span className={styles.muted}>
-                    Imunidades por tipo/elemento são adicionadas na aba <strong>Efeitos</strong> (filtro Imunidades).
-                  </span>
-                  <div className={styles.field}>
-                    <span>Exceções de RD (Tipos de Dano)</span>
-                    <div className={styles.chipRow}>
-                      {DAMAGE_TYPES.map((dt) => {
-                        const sel = (sys.rd.excecaoTipos ?? []).includes(dt);
-                        return (
-                          <button
-                            key={dt}
-                            type="button"
-                            className={`${styles.toggleChip} ${sel ? styles.isSelected : ""}`}
-                            onClick={() => toggleException("excecaoTipos", dt)}
-                          >
-                            {DAMAGE_TYPE_LABELS[dt]}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <div className={styles.field}>
-                    <span>Exceções de RD (Elementos Paranormais)</span>
-                    <div className={styles.chipRow}>
-                      {ELEMENTS.filter((e) => e !== "mundano").map((el) => {
-                        const sel = (sys.rd.excecaoElementos ?? []).includes(el);
-                        return (
-                          <button
-                            key={el}
-                            type="button"
-                            className={`${styles.toggleChip} ${sel ? styles.isSelected : ""}`}
-                            onClick={() => toggleException("excecaoElementos", el)}
-                          >
-                            {ELEMENT_LABELS[el]}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </>
-              )}
-            </section>
+            <DefensesCard
+              rd={sys.rd}
+              isEditMode={isEditMode}
+              onUpdateRd={handleUpdateRd}
+            />
           </>
         )}
 
@@ -1062,11 +974,20 @@ export const AmeacaSheetApp: React.FC<{ actor: Op2ActorLike }> = ({ actor }) => 
                                   }
                                 >
                                   <option value="">Nenhuma</option>
-                                  {CONDITIONS_CATALOG.map((c) => (
-                                    <option key={c.id} value={c.id}>
-                                      {c.name}
-                                    </option>
-                                  ))}
+                                  <optgroup label="Condições">
+                                    {CONDITIONS_CATALOG.filter((c) => c.category === "condicao").map((c) => (
+                                      <option key={c.id} value={c.id}>
+                                        {c.name}
+                                      </option>
+                                    ))}
+                                  </optgroup>
+                                  <optgroup label="Condições Táticas">
+                                    {CONDITIONS_CATALOG.filter((c) => c.category === "tatica").map((c) => (
+                                      <option key={c.id} value={c.id}>
+                                        {c.name}
+                                      </option>
+                                    ))}
+                                  </optgroup>
                                 </select>
                               </label>
                               <label className={styles.checkField}>
@@ -1238,7 +1159,7 @@ export const AmeacaSheetApp: React.FC<{ actor: Op2ActorLike }> = ({ actor }) => 
         {activeTab === "efeitos" && (
           <>
             <div className={styles.cardHeader}>
-              <h3 className={styles.cardTitle}>Efeitos, Condições &amp; Imunidades</h3>
+              <h3 className={styles.cardTitle}>Efeitos &amp; Condições</h3>
               {actor.isOwner && (
                 <button
                   type="button"

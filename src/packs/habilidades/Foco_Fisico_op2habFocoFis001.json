@@ -2,7 +2,7 @@
   "name": "Foco Físico",
   "type": "habilidade",
   "_id": "op2habFocoFis001",
-  "img": "icons/svg/upgrade.svg",
+  "img": "icons/magic/control/buff-strength-muscle-damage-red.webp",
   "system": {
     "description": "<p>Quando faz um <strong>teste físico</strong>, você pode gastar <strong>2 PD</strong> para receber <strong>+1d4</strong> no teste.</p>",
     "tipo": "ativa",
@@ -43,7 +43,7 @@
     {
       "_id": "op2efFocoFis0001",
       "name": "Foco Físico (+1d4)",
-      "img": "icons/svg/upgrade.svg",
+      "img": "icons/magic/control/buff-strength-muscle-damage-red.webp",
       "statuses": [],
       "description": "<p>Recebe +1d4 no próximo teste físico.</p>",
       "disabled": false,

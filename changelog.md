@@ -2,6 +2,13 @@
 
 Todas as alterações notáveis deste projeto serão documentadas neste arquivo.
 
+## [0.1.3] - 2026-12-26
+### Modificado
+- **Ícones dos compêndios:** todos os itens de `equipamentos`, `habilidades` e `tabelas-rolagem` (incluindo o `Kit Médico`) foram atualizados para artes `.webp` oficiais do Foundry VTT (nenhum ícone SVG branco restante nos compêndios).
+- **Token HUD limpo:** removidas as 17 condições `Imune: *` do catálogo de status (`CONFIG.statusEffects`) e alterado o ícone de **Sustentando** para SVG branco (`icons/svg/regen.svg`), mantendo o grid do Token HUD uniforme.
+- **Defesas estilo D&D 5e:** **Imunidades (0× — anula dano)** e **Resistências (½× — metade do dano, arredondado para baixo)** agora são características próprias do ator (`system.rd`), completamente separadas das condições, com suporte no motor de dano e card compartilhado nas fichas de **Ameaça** (Resumo) e **Personagem** (Combate). Inclui exclusão mútua automática entre Imunidade e Resistência no modo edição e fallback para efeitos legados.
+- **Condições Táticas separadas:** criada categoria explícita (`condicao` / `tatica`) com seções visuais distintas, badges e filtros apenas para **Todas**, **Condições** e **Condições Táticas** (sem filtro de Imunidades) nas abas de Efeitos e nos seletores de Itens e Ameaças.
+
 ## [0.1.2] - 2026-12-26
 ### Adicionado
 - Botão compacto (apenas ícone) para **enviar qualquer informação ao chat** nas tabelas de **Perícias**, **Ferramentas** e **Desafios** dos Pontos de Interesse.

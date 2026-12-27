@@ -2,7 +2,7 @@
   "name": "Rádio Modificado",
   "type": "equipamento",
   "_id": "op2eqRadioMod001",
-  "img": "icons/svg/sound.svg",
+  "img": "icons/commodities/tech/detonator-radio.webp",
   "system": {
     "description": "<p>Rádio ajustado para captar frequências incomuns, interferências paranormais e manter comunicação de campo em áreas isoladas.</p>",
     "categoria": "ferramenta",

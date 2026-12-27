@@ -2,7 +2,7 @@
   "name": "Olhar Intimidador",
   "type": "habilidade",
   "_id": "op2habOlharInt01",
-  "img": "icons/svg/terror.svg",
+  "img": "icons/skills/social/intimidation-impressing.webp",
   "system": {
     "description": "<p>Encara o oponente com determinação cortante. Se falhar em Disciplina, o alvo fica com <strong>Emoção Enfraquecida</strong>.</p>",
     "tipo": "ativa",

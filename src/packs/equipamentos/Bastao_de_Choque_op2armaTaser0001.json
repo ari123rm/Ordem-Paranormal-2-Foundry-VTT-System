@@ -2,7 +2,7 @@
   "name": "Bastão de Choque (Taser)",
   "type": "arma",
   "_id": "op2armaTaser0001",
-  "img": "icons/svg/lightning.svg",
+  "img": "icons/weapons/clubs/baton-energy-stun-silver-yellow.webp",
   "system": {
     "description": "<p>Arma não-letal de descarga elétrica. Ao acertar, exibe no chat o efeito <strong>Atordoado</strong> para aplicar em 1 clique no alvo.</p>",
     "treinamento": "simples",
@@ -32,7 +32,7 @@
     {
       "_id": "op2efTaserAtord1",
       "name": "Atordoado (Choque)",
-      "img": "icons/svg/stoned.svg",
+      "img": "icons/weapons/clubs/baton-energy-stun-silver-yellow.webp",
       "statuses": [
         "atordoado"
       ],

@@ -2,7 +2,7 @@
   "name": "Laboratório Portátil",
   "type": "equipamento",
   "_id": "op2eqLabPort0001",
-  "img": "icons/svg/biohazard.svg",
+  "img": "icons/tools/laboratory/alembic-glass-ball-blue.webp",
   "system": {
     "description": "<p>Maleta compacta com reagentes químicos, lâminas, tubos e microscópio de campo para análise de amostras e substâncias paranormais.</p>",
     "categoria": "ferramenta",

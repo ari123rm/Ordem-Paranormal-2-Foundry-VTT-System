@@ -2,7 +2,7 @@
   "name": "Golpe Atordoante",
   "type": "habilidade",
   "_id": "op2habGolpeAt001",
-  "img": "icons/svg/stoned.svg",
+  "img": "icons/skills/melee/shield-block-bash-yellow.webp",
   "system": {
     "description": "<p>Desfere um golpe certeiro visando incapacitar o alvo. Se falhar em Vigor, o alvo fica <strong>Atordoado</strong>.</p>",
     "tipo": "ativa",

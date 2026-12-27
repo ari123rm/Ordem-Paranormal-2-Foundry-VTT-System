@@ -2,7 +2,7 @@
   "name": "Medidor EMF",
   "type": "equipamento",
   "_id": "op2eqMedEMF00001",
-  "img": "icons/svg/lightning.svg",
+  "img": "icons/commodities/tech/dial-meter-gauge-blue.webp",
   "system": {
     "description": "<p>Detecta flutuações no campo eletromagnético frequentemente associadas à presença de Energia ou manifestações paranormais próximas.</p>",
     "categoria": "ferramenta",

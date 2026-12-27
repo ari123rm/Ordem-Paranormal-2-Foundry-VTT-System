@@ -2,7 +2,7 @@
   "name": "Machado",
   "type": "arma",
   "_id": "op2armaMachado01",
-  "img": "icons/svg/sword.svg",
+  "img": "icons/weapons/axes/axe-battle-simple-black.webp",
   "system": {
     "description": "<p>Arma de corte pesada. Pode ser usada com duas mãos (+1 dano) e causa +1d6 em críticos.</p>",
     "treinamento": "historicas",

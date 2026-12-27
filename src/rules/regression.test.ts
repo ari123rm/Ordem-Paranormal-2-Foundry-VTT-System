@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   AREA_SHAPES,
+  CONDITIONS_CATALOG,
   CONDITION_MAP,
   DAMAGE_TYPES,
   ELEMENTS,
@@ -291,59 +292,112 @@ describe("Regression tests: pure-logic edge cases & known bugs", () => {
   });
 
   describe("Alcance, Área, Duração & Sustentando (Playtest Gamma p. 55–56)", () => {
-    it("registers sustentando in CONDITION_MAP with valid Foundry icon", () => {
+    it("registers sustentando in CONDITION_MAP with white SVG icon and tatica category", () => {
       expect(CONDITION_MAP.sustentando).toBeDefined();
       expect(CONDITION_MAP.sustentando.name).toBe("Sustentando");
-      expect(CONDITION_MAP.sustentando.img).toMatch(/^icons\/.*\.webp$/);
+      expect(CONDITION_MAP.sustentando.img).toBe("icons/svg/regen.svg");
+      expect(CONDITION_MAP.sustentando.category).toBe("tatica");
+      expect(CONDITION_MAP.sustentando.isTactical).toBe(true);
     });
 
-    it("registers all 17 damage, paranormal element, and firearm immunities with WebP icons", () => {
-      const expectedIds = [
+    it("keeps Token HUD status effects free of immunities and strictly using white SVGs with valid categories", () => {
+      const immunityIds = [
         ...DAMAGE_TYPES.map((dt) => `imune-dano-${dt}`),
         ...ELEMENTS.filter((el) => el !== "mundano").map((el) => `imune-elem-${el}`),
         "imune-armas-de-fogo"
       ];
-      expect(expectedIds).toHaveLength(17);
-      for (const id of expectedIds) {
-        expect(CONDITION_MAP[id], `missing ${id}`).toBeDefined();
-        expect(CONDITION_MAP[id].isImmunity).toBe(true);
-        expect(CONDITION_MAP[id].img).toMatch(/^icons\/.*\.webp$/);
+      for (const id of immunityIds) {
+        expect(CONDITION_MAP[id], `unexpected immunity condition ${id}`).toBeUndefined();
       }
+      for (const cond of CONDITIONS_CATALOG) {
+        expect(cond.img, `${cond.id} should use a white SVG`).toMatch(/^icons\/svg\/.*\.svg$/);
+        expect(["condicao", "tatica"]).toContain(cond.category);
+      }
+      expect(CONDITIONS_CATALOG.some((c) => c.category === "condicao")).toBe(true);
+      expect(CONDITIONS_CATALOG.some((c) => c.category === "tatica")).toBe(true);
     });
 
-    it("blocks damage when immune by type or paranormal element, unless Perda direta", () => {
-      const byType = calculateDamageApplication({
+    it("blocks damage when immune via rd config or explicit list, unless Perda direta", () => {
+      const byRdType = calculateDamageApplication({
         amount: 12,
         damageType: "fogo",
-        immuneDamageTypes: ["fogo"],
+        rd: { imunidadesTipos: ["fogo"] },
         targetResource: { value: 20, max: 20, temp: 0 }
       });
-      expect(byType.immune).toBe(true);
-      expect(byType.finalDamage).toBe(0);
-      expect(byType.newValue).toBe(20);
+      expect(byRdType.immune).toBe(true);
+      expect(byRdType.resistant).toBe(false);
+      expect(byRdType.finalDamage).toBe(0);
+      expect(byRdType.newValue).toBe(20);
 
-      const byElem = calculateDamageApplication({
+      const byRdElem = calculateDamageApplication({
         amount: 10,
         damageType: "corte",
         element: "sangue",
-        immuneElements: ["sangue"],
+        rd: { imunidadesElementos: ["sangue"] },
         targetResource: { value: 20, max: 20, temp: 0 }
       });
-      expect(byElem.immune).toBe(true);
-      expect(byElem.finalDamage).toBe(0);
+      expect(byRdElem.immune).toBe(true);
+      expect(byRdElem.resistant).toBe(false);
+      expect(byRdElem.finalDamage).toBe(0);
 
       const byLoss = calculateDamageApplication({
         amount: 7,
         damageType: "fogo",
         element: "sangue",
         isLoss: true,
-        immuneDamageTypes: ["fogo"],
-        immuneElements: ["sangue"],
+        rd: { imunidadesTipos: ["fogo"], imunidadesElementos: ["sangue"] },
         targetResource: { value: 20, max: 20, temp: 0 }
       });
       expect(byLoss.immune).toBe(false);
+      expect(byLoss.resistant).toBe(false);
       expect(byLoss.finalDamage).toBe(7);
       expect(byLoss.newValue).toBe(13);
+    });
+
+    it("halves damage rounded down for resistances (D&D 5e style), after RD and bypassed by Perda direta", () => {
+      const oddRes = calculateDamageApplication({
+        amount: 11,
+        damageType: "frio",
+        rd: { resistenciasTipos: ["frio"] },
+        targetResource: { value: 20, max: 20, temp: 0 }
+      });
+      expect(oddRes.immune).toBe(false);
+      expect(oddRes.resistant).toBe(true);
+      expect(oddRes.finalDamage).toBe(5);
+      expect(oddRes.newValue).toBe(15);
+
+      const afterRd = calculateDamageApplication({
+        amount: 11,
+        damageType: "corte",
+        element: "morte",
+        rd: { geral: 2, resistenciasElementos: ["morte"] },
+        targetResource: { value: 20, max: 20, temp: 0 }
+      });
+      expect(afterRd.resistant).toBe(true);
+      expect(afterRd.rdApplied).toBe(2);
+      expect(afterRd.finalDamage).toBe(4);
+      expect(afterRd.newValue).toBe(16);
+
+      const resLoss = calculateDamageApplication({
+        amount: 9,
+        damageType: "frio",
+        isLoss: true,
+        rd: { resistenciasTipos: ["frio"] },
+        targetResource: { value: 20, max: 20, temp: 0 }
+      });
+      expect(resLoss.resistant).toBe(false);
+      expect(resLoss.finalDamage).toBe(9);
+      expect(resLoss.newValue).toBe(11);
+
+      const immuneBeatsRes = calculateDamageApplication({
+        amount: 10,
+        damageType: "fogo",
+        rd: { imunidadesTipos: ["fogo"], resistenciasTipos: ["fogo"] },
+        targetResource: { value: 20, max: 20, temp: 0 }
+      });
+      expect(immuneBeatsRes.immune).toBe(true);
+      expect(immuneBeatsRes.resistant).toBe(false);
+      expect(immuneBeatsRes.finalDamage).toBe(0);
     });
 
     it("deduplicates single and array condition IDs via collectConditionIds", () => {
